@@ -33,6 +33,7 @@ UPSTREAM_REPOS = {
     "swanstation": "libretro/swanstation",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
+    "bluemsx": "libretro/blueMSX-libretro",
     "citra": "libretro/citra",
     "desmume": "TASEmulators/desmume",
     "dosbox_pure": "schellingb/dosbox-pure",
