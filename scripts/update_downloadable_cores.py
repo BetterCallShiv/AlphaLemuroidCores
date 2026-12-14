@@ -5,7 +5,10 @@ import json
 import os
 import pathlib
 import struct
+import subprocess
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -16,8 +19,62 @@ ABI_ELF_SPECS = {
     "x86_64": (2, 62),
 }
 
+ALL_ABIS = ("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
 MIN_SO_BYTES = 64 * 1024
-USER_AGENT = "AlphaLemuroidCores-Updater/1.0"
+USER_AGENT = "AlphaLemuroidCores-Updater/2.0"
+MAX_PR_BODY_CHARS = 58000
+
+BUILDBOT_NAME_OVERRIDES = {
+    "melonds": "melondsds",
+}
+
+UPSTREAM_REPOS = {
+    "azahar": "azahar-emu/azahar",
+    "swanstation": "libretro/swanstation",
+    "a5200": "libretro/a5200",
+    "atari800": "libretro/libretro-atari800",
+    "citra": "libretro/citra",
+    "desmume": "TASEmulators/desmume",
+    "dosbox_pure": "schellingb/dosbox-pure",
+    "fbneo": "libretro/FBNeo",
+    "fceumm": "libretro/libretro-fceumm",
+    "flycast": "flyinghead/flycast",
+    "gambatte": "libretro/gambatte-libretro",
+    "gearcoleco": "drhelius/Gearcoleco",
+    "gearsystem": "drhelius/Gearsystem",
+    "genesis_plus_gx": "libretro/Genesis-Plus-GX",
+    "handy": "libretro/libretro-handy",
+    "mame2003_plus": "libretro/mame2003-plus-libretro",
+    "mednafen_ngp": "libretro/beetle-ngp-libretro",
+    "mednafen_pce_fast": "libretro/beetle-pce-fast-libretro",
+    "mednafen_supergrafx": "libretro/beetle-supergrafx-libretro",
+    "mednafen_vb": "libretro/beetle-vb-libretro",
+    "mednafen_wswan": "libretro/beetle-wswan-libretro",
+    "melonds": "JesseTG/melonds-ds",
+    "mgba": "mgba-emu/mgba",
+    "mupen64plus_next_gles3": "libretro/mupen64plus-libretro-nx",
+    "opera": "libretro/opera-libretro",
+    "pcsx_rearmed": "libretro/pcsx_rearmed",
+    "picodrive": "libretro/picodrive",
+    "pokemini": "libretro/PokeMini",
+    "ppsspp": "hrydgard/ppsspp",
+    "prosystem": "libretro/prosystem-libretro",
+    "snes9x": "libretro/snes9x",
+    "stella": "stella-emu/stella",
+    "vecx": "libretro/libretro-vecx",
+    "virtualjaguar": "libretro/virtualjaguar-libretro",
+    "yabasanshiro": "libretro/yabause",
+}
+
+DOWNLOADABLE_CORES = ("azahar", "swanstation")
+
+
+def github_headers():
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": USER_AGENT}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 def http_get(url, headers=None):
@@ -29,6 +86,39 @@ def http_get(url, headers=None):
         return resp.read()
 
 
+def load_git_symlink_paths():
+    try:
+        out = subprocess.check_output(["git", "ls-files", "-s"], stderr=subprocess.DEVNULL, text=True)
+    except Exception:
+        return set()
+    links = set()
+    for line in out.splitlines():
+        meta, _, path = line.partition("\t")
+        if meta.startswith("120000 "):
+            links.add(pathlib.PurePosixPath(path).as_posix())
+    return links
+
+
+GIT_SYMLINKS = set()
+
+
+def is_symlink_path(path):
+    return path.is_symlink() or pathlib.PurePath(path).as_posix() in GIT_SYMLINKS
+
+
+def real_dest_paths(paths):
+    return [p for p in paths if not is_symlink_path(p)]
+
+
+def discover_bundled_cores():
+    root = pathlib.Path(".")
+    return sorted(
+        d.name.removeprefix("lemuroid_core_")
+        for d in root.iterdir()
+        if d.is_dir() and d.name.startswith("lemuroid_core_")
+    )
+
+
 def extract_so_from_zip_bytes(zip_bytes):
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
         so_entries = [n for n in zf.namelist() if not n.endswith("/") and n.endswith(".so")]
@@ -37,14 +127,16 @@ def extract_so_from_zip_bytes(zip_bytes):
         return zf.read(so_entries[0])
 
 
-def read_existing_so_sha256(zip_path):
-    if not zip_path.is_file():
+def read_existing_so_sha256(path, is_zip):
+    if not path.is_file():
         return None
-    with zipfile.ZipFile(zip_path) as zf:
-        so_entries = [n for n in zf.namelist() if not n.endswith("/") and n.endswith(".so")]
-        if not so_entries:
-            return None
-        return hashlib.sha256(zf.read(so_entries[0])).hexdigest()
+    if is_zip:
+        with zipfile.ZipFile(path) as zf:
+            so_entries = [n for n in zf.namelist() if not n.endswith("/") and n.endswith(".so")]
+            if not so_entries:
+                return None
+            return hashlib.sha256(zf.read(so_entries[0])).hexdigest()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def validate_so(so_bytes, abi):
@@ -74,14 +166,36 @@ def write_deterministic_zip(dest_path, entry_name, so_bytes):
     tmp_path.replace(dest_path)
 
 
-def fetch_azahar_sources():
-    headers = {"Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    release = json.loads(
-        http_get("https://api.github.com/repos/azahar-emu/azahar/releases/latest", headers).decode("utf-8")
+def write_raw_so(dest_paths, so_bytes):
+    for dest_path in dest_paths:
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = dest_path.with_suffix(".so.tmp")
+        tmp_path.write_bytes(so_bytes)
+        tmp_path.replace(dest_path)
+
+
+def git_last_modified_iso(path):
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cI", "--", str(path)],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def fetch_azahar_release():
+    return json.loads(
+        http_get(
+            "https://api.github.com/repos/azahar-emu/azahar/releases/latest",
+            github_headers(),
+        ).decode("utf-8")
     )
+
+
+def fetch_azahar_targets(release):
     tag = release.get("tag_name", "latest")
     assets = release.get("assets", [])
     matching = [
@@ -96,98 +210,279 @@ def fetch_azahar_sources():
     return [
         {
             "core": "azahar",
+            "kind": "downloadable",
             "abi": "arm64-v8a",
             "url": asset["browser_download_url"],
             "source_label": f"azahar-emu/azahar {tag}",
-            "dest_zip": pathlib.Path("downloadable_cores/azahar/arm64-v8a/azahar_libretro_android.so.zip"),
+            "dest_paths": [pathlib.Path("downloadable_cores/azahar/arm64-v8a/azahar_libretro_android.so.zip")],
+            "is_zip": True,
             "inner_name": "libazahar_libretro_android.so",
+            "release": release,
         }
     ]
 
 
-def fetch_swanstation_sources():
-    items = []
-    for abi in ("arm64-v8a", "armeabi-v7a", "x86", "x86_64"):
-        items.append(
-            {
-                "core": "swanstation",
-                "abi": abi,
-                "url": f"https://buildbot.libretro.com/nightly/android/latest/{abi}/swanstation_libretro_android.so.zip",
-                "source_label": "libretro buildbot nightly",
-                "dest_zip": pathlib.Path(f"downloadable_cores/swanstation/{abi}/swanstation_libretro_android.so.zip"),
-                "inner_name": "libswanstation_libretro_android.so",
-            }
-        )
-    return items
+def fetch_downloadable_buildbot_targets(core):
+    bb_name = BUILDBOT_NAME_OVERRIDES.get(core, core)
+    return [
+        {
+            "core": core,
+            "kind": "downloadable",
+            "abi": abi,
+            "url": f"https://buildbot.libretro.com/nightly/android/latest/{abi}/{bb_name}_libretro_android.so.zip",
+            "source_label": "libretro buildbot nightly",
+            "dest_paths": [pathlib.Path(f"downloadable_cores/{core}/{abi}/{core}_libretro_android.so.zip")],
+            "is_zip": True,
+            "inner_name": f"lib{core}_libretro_android.so",
+        }
+        for abi in ALL_ABIS
+    ]
+
+
+def fetch_bundled_buildbot_targets(core):
+    bb_name = BUILDBOT_NAME_OVERRIDES.get(core, core)
+    so_name = f"lib{core}_libretro_android.so"
+    return [
+        {
+            "core": core,
+            "kind": "bundled",
+            "abi": abi,
+            "url": f"https://buildbot.libretro.com/nightly/android/latest/{abi}/{bb_name}_libretro_android.so.zip",
+            "source_label": "libretro buildbot nightly",
+            "dest_paths": [
+                pathlib.Path(f"lemuroid_core_{core}/src/main/jniLibs/{abi}/{so_name}"),
+                pathlib.Path(f"bundled-cores/src/main/jniLibs/{abi}/{so_name}"),
+            ],
+            "is_zip": False,
+            "inner_name": so_name,
+        }
+        for abi in ALL_ABIS
+    ]
+
+
+def fetch_upstream_changelog(core, since_iso, azahar_release=None):
+    repo = UPSTREAM_REPOS.get(core)
+    if not repo:
+        return None
+    if core == "azahar" and azahar_release:
+        tag = azahar_release.get("tag_name", "latest")
+        url = azahar_release.get("html_url", f"https://github.com/{repo}/releases")
+        body = (azahar_release.get("body") or "").strip()
+        if len(body) > 4000:
+            body = body[:4000].rstrip() + "\n\n...(truncated — see full release notes)"
+        return {
+            "repo": repo,
+            "heading": f"{core} ({tag})",
+            "url": url,
+            "markdown": f"[Release {tag}]({url})\n\n{body}" if body else f"[Release {tag}]({url})",
+        }
+
+    commits = []
+    used_since = False
+    try:
+        if since_iso:
+            q = urllib.parse.urlencode({"since": since_iso, "per_page": 25})
+            commits = json.loads(
+                http_get(f"https://api.github.com/repos/{repo}/commits?{q}", github_headers()).decode("utf-8")
+            )
+            used_since = True
+        if not commits:
+            q = urllib.parse.urlencode({"per_page": 10})
+            commits = json.loads(
+                http_get(f"https://api.github.com/repos/{repo}/commits?{q}", github_headers()).decode("utf-8")
+            )
+            used_since = False
+    except Exception as exc:
+        return {
+            "repo": repo,
+            "heading": f"{core} ({repo})",
+            "url": f"https://github.com/{repo}/commits",
+            "markdown": f"Could not fetch commits from `{repo}` ({exc}). See [upstream commits](https://github.com/{repo}/commits).",
+        }
+
+    lines = []
+    if used_since and since_iso:
+        lines.append(f"Commits in [`{repo}`](https://github.com/{repo}/commits) since `{since_iso[:10]}`:")
+    else:
+        lines.append(f"Latest commits in [`{repo}`](https://github.com/{repo}/commits):")
+    lines.append("")
+    for item in commits[:20]:
+        sha = item.get("sha", "")[:7]
+        html_url = item.get("html_url", f"https://github.com/{repo}/commit/{sha}")
+        commit_info = item.get("commit", {})
+        subject = (commit_info.get("message") or "").splitlines()[0].strip()
+        if len(subject) > 120:
+            subject = subject[:117] + "..."
+        date = (commit_info.get("committer", {}).get("date") or "")[:10]
+        author = commit_info.get("author", {}).get("name") or ""
+        lines.append(f"- [`{sha}`]({html_url}) {subject} ({author}, {date})")
+    if len(commits) > 20:
+        lines.append(f"- ...and more — see [all commits](https://github.com/{repo}/commits)")
+
+    return {
+        "repo": repo,
+        "heading": f"{core} ({repo})",
+        "url": f"https://github.com/{repo}/commits",
+        "markdown": "\n".join(lines),
+    }
+
+
+def resolve_selected_cores(scope, cores_arg, bundled_cores):
+    downloadable_set = set(DOWNLOADABLE_CORES)
+    bundled_set = set(bundled_cores)
+    if cores_arg and cores_arg.strip() and cores_arg.strip().lower() != "all":
+        requested = [c.strip() for c in cores_arg.split(",") if c.strip()]
+        selected_downloadable = [c for c in requested if c in downloadable_set]
+        selected_bundled = [c for c in requested if c in bundled_set]
+        unknown = [c for c in requested if c not in downloadable_set and c not in bundled_set]
+        if unknown:
+            raise ValueError(f"Unknown core(s): {', '.join(unknown)}")
+        return selected_downloadable, selected_bundled
+
+    if scope == "downloadable":
+        return list(DOWNLOADABLE_CORES), []
+    if scope == "bundled":
+        return [], list(bundled_cores)
+    return list(DOWNLOADABLE_CORES), list(bundled_cores)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cores", choices=["all", "azahar", "swanstation"], default="all")
+    parser.add_argument("--scope", choices=["downloadable", "bundled", "all"], default="all")
+    parser.add_argument("--cores", default="")
     parser.add_argument("--summary-file", default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
+    GIT_SYMLINKS.update(load_git_symlink_paths())
+    bundled_cores = discover_bundled_cores()
+    selected_downloadable, selected_bundled = resolve_selected_cores(args.scope, args.cores, bundled_cores)
+
     targets = []
-    if args.cores in ("all", "azahar"):
-        targets.extend(fetch_azahar_sources())
-    if args.cores in ("all", "swanstation"):
-        targets.extend(fetch_swanstation_sources())
+    azahar_release = None
+    for core in selected_downloadable:
+        if core == "azahar":
+            azahar_release = fetch_azahar_release()
+            targets.extend(fetch_azahar_targets(azahar_release))
+        else:
+            targets.extend(fetch_downloadable_buildbot_targets(core))
+    for core in selected_bundled:
+        targets.extend(fetch_bundled_buildbot_targets(core))
 
     updated = []
     unchanged = []
+    skipped = []
+    core_since_iso = {}
 
     for target in targets:
         core = target["core"]
         abi = target["abi"]
-        dest_zip = target["dest_zip"]
-        print(f"Checking {core} ({abi}) from {target['url']}...")
-        zip_bytes = http_get(target["url"])
+        primary_path = target["dest_paths"][0]
+        if core not in core_since_iso:
+            core_since_iso[core] = git_last_modified_iso(primary_path)
+
+        print(f"Checking {core} [{target['kind']}] ({abi}) from {target['url']}...")
+        try:
+            zip_bytes = http_get(target["url"])
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                print(f"  Skipped (HTTP 404 on upstream for {abi})")
+                skipped.append((core, abi, "HTTP 404"))
+                continue
+            raise
+
         so_bytes = extract_so_from_zip_bytes(zip_bytes)
         validate_so(so_bytes, abi)
 
         new_sha = hashlib.sha256(so_bytes).hexdigest()
-        old_sha = read_existing_so_sha256(dest_zip)
+        write_paths = real_dest_paths(target["dest_paths"])
+        if not write_paths:
+            skipped.append((core, abi, "no writable destination"))
+            continue
+        existing_shas = [read_existing_so_sha256(p, target["is_zip"]) for p in write_paths]
+        old_sha = existing_shas[0]
 
-        if old_sha == new_sha:
+        if all(s == new_sha for s in existing_shas):
             print(f"  Up to date ({new_sha[:12]})")
-            unchanged.append((core, abi, target["source_label"], new_sha))
+            unchanged.append((core, target["kind"], abi, target["source_label"], new_sha))
             continue
 
         print(f"  Update detected: {(old_sha or 'none')[:12]} -> {new_sha[:12]} ({len(so_bytes):,} bytes)")
         if not args.dry_run:
-            write_deterministic_zip(dest_zip, target["inner_name"], so_bytes)
+            if target["is_zip"]:
+                write_deterministic_zip(primary_path, target["inner_name"], so_bytes)
+            else:
+                write_raw_so(write_paths, so_bytes)
+
+        zip_size = primary_path.stat().st_size if target["is_zip"] and primary_path.is_file() else len(zip_bytes)
         updated.append(
             {
                 "core": core,
+                "kind": target["kind"],
                 "abi": abi,
                 "source": target["source_label"],
                 "old_sha": (old_sha or "none")[:12],
                 "new_sha": new_sha[:12],
                 "so_bytes": len(so_bytes),
-                "zip_bytes": dest_zip.stat().st_size if dest_zip.is_file() else len(zip_bytes),
+                "zip_bytes": zip_size,
             }
         )
 
-    lines = ["## Downloadable Core Update Summary", ""]
+    updated_cores_ordered = list(dict.fromkeys(u["core"] for u in updated))
+    changelogs = []
+    for core in updated_cores_ordered:
+        cl = fetch_upstream_changelog(core, core_since_iso.get(core), azahar_release=azahar_release)
+        if cl:
+            changelogs.append(cl)
+
+    lines = ["## Core Update Summary", ""]
     if updated:
-        lines.append("| Core | ABI | Source | Old SHA-256 | New SHA-256 | Unpacked | Zipped |")
+        lines.append("| Core | Type | ABI | Source | Old SHA-256 | New SHA-256 | Unpacked |")
         lines.append("|---|---|---|---|---|---|---|")
         for u in updated:
             lines.append(
-                f"| `{u['core']}` | `{u['abi']}` | {u['source']} | `{u['old_sha']}` | `{u['new_sha']}` | "
-                f"{u['so_bytes'] / (1024 * 1024):.2f} MB | {u['zip_bytes'] / (1024 * 1024):.2f} MB |"
+                f"| `{u['core']}` | {u['kind']} | `{u['abi']}` | {u['source']} | "
+                f"`{u['old_sha']}` | `{u['new_sha']}` | {u['so_bytes'] / (1024 * 1024):.2f} MB |"
             )
     else:
-        lines.append("All checked downloadable cores are already up to date.")
+        lines.append("All checked cores are already up to date.")
+
+    if changelogs:
+        lines.append("")
+        lines.append("## Upstream Changelogs")
+        for cl in changelogs:
+            lines.append("")
+            lines.append("<details>")
+            lines.append(f"<summary><b>{cl['heading']}</b></summary>")
+            lines.append("")
+            lines.append(cl["markdown"])
+            lines.append("")
+            lines.append("</details>")
 
     if unchanged:
+        grouped_unchanged = {}
+        for core, kind, abi, source, sha in unchanged:
+            grouped_unchanged.setdefault((core, kind, source), []).append((abi, sha[:12]))
         lines.append("")
-        lines.append("### Unchanged")
-        for core, abi, source, sha in unchanged:
-            lines.append(f"- `{core}` (`{abi}`) — `{sha[:12]}` ({source})")
+        lines.append("<details>")
+        lines.append(f"<summary>Unchanged ({len(grouped_unchanged)} core(s))</summary>")
+        lines.append("")
+        for (core, kind, source), abis_info in grouped_unchanged.items():
+            abi_str = ", ".join(f"`{a}`: `{s}`" for a, s in abis_info)
+            lines.append(f"- `{core}` ({kind}, {source}) — {abi_str}")
+        lines.append("")
+        lines.append("</details>")
+
+    if skipped:
+        lines.append("")
+        lines.append("### Skipped (Unavailable Upstream)")
+        for core, abi, reason in skipped:
+            lines.append(f"- `{core}` (`{abi}`) — {reason}")
 
     summary = "\n".join(lines) + "\n"
+    if len(summary) > MAX_PR_BODY_CHARS:
+        summary = summary[:MAX_PR_BODY_CHARS].rstrip() + "\n\n...(truncated for GitHub PR body limit)\n"
+
     print("\n" + summary)
 
     if args.summary_file:
