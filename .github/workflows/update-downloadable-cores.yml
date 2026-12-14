@@ -1,0 +1,93 @@
+name: Update Downloadable Cores
+
+on:
+  schedule:
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      cores:
+        description: Cores to check and update
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - azahar
+          - swanstation
+      mode:
+        description: How to apply updates when changes are found
+        required: true
+        default: pr
+        type: choice
+        options:
+          - pr
+          - direct
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-downloadable-cores
+  cancel-in-progress: false
+
+jobs:
+  update-cores:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and validate downloadable cores
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_CORES: ${{ inputs.cores || 'all' }}
+        run: |
+          python3 scripts/update_downloadable_cores.py \
+            --cores "$INPUT_CORES" \
+            --summary-file /tmp/core_updates.md
+          cat /tmp/core_updates.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check for changed core files
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain downloadable_cores)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push directly to main
+        if: steps.diff.outputs.changed == 'true' && inputs.mode == 'direct'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloadable_cores
+          git commit -m "Update downloadable cores"
+          git push origin HEAD:main
+
+      - name: Open or update Pull Request
+        if: steps.diff.outputs.changed == 'true' && inputs.mode != 'direct'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="bot/update-downloadable-cores"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add downloadable_cores
+          git commit -m "Update downloadable cores"
+          git push --force origin "$BRANCH"
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "Update downloadable cores" --body-file /tmp/core_updates.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "Update downloadable cores" --body-file /tmp/core_updates.md
+          fi
