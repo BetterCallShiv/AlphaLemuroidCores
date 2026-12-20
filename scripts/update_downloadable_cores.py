@@ -31,6 +31,7 @@ BUILDBOT_NAME_OVERRIDES = {
 UPSTREAM_REPOS = {
     "azahar": "azahar-emu/azahar",
     "swanstation": "libretro/swanstation",
+    "dolphin": "libretro/dolphin",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
     "bluemsx": "libretro/blueMSX-libretro",
@@ -67,7 +68,11 @@ UPSTREAM_REPOS = {
     "yabasanshiro": "libretro/yabause",
 }
 
-DOWNLOADABLE_CORES = ("azahar", "swanstation")
+DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin")
+
+DOWNLOADABLE_ABIS = {
+    "dolphin": ("arm64-v8a", "x86_64"),
+}
 
 
 def github_headers():
@@ -236,7 +241,7 @@ def fetch_downloadable_buildbot_targets(core):
             "is_zip": True,
             "inner_name": f"lib{core}_libretro_android.so",
         }
-        for abi in ALL_ABIS
+        for abi in DOWNLOADABLE_ABIS.get(core, ALL_ABIS)
     ]
 
 

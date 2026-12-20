@@ -15,7 +15,7 @@ on:
           - downloadable
           - bundled
       cores:
-        description: Optional comma-separated core names (e.g. azahar,swanstation,ppsspp)
+        description: Optional comma-separated core names (e.g. azahar,swanstation,dolphin,ppsspp)
         required: false
         default: ""
         type: string
