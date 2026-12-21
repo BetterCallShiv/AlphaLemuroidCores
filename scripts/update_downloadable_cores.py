@@ -32,6 +32,7 @@ UPSTREAM_REPOS = {
     "azahar": "azahar-emu/azahar",
     "swanstation": "libretro/swanstation",
     "dolphin": "libretro/dolphin",
+    "vita3k": "WizzardSK/vita3k-libretro",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
     "bluemsx": "libretro/blueMSX-libretro",
@@ -68,10 +69,11 @@ UPSTREAM_REPOS = {
     "yabasanshiro": "libretro/yabause",
 }
 
-DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin")
+DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k")
 
 DOWNLOADABLE_ABIS = {
     "dolphin": ("arm64-v8a", "x86_64"),
+    "vita3k": ("arm64-v8a", "x86_64"),
 }
 
 
