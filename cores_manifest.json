@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T18:25:48Z",
+  "generatedAt": "2026-12-21T18:32:45Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -35,7 +35,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/a5200/commits"
+      "changelogUrl": "https://github.com/libretro/a5200/commits",
+      "changes": [
+        "40c6f2f libretro: don't dereference NULL on allocation failure (OSK, frame blend)",
+        "6c92b3b libretro: bounds check the port in retro_set_controller_port_device",
+        "58bfdd2 pokey: stop seeding the polynomial counters from the wall clock",
+        "f1360bb pokeysnd: use MSB_FIRST for the big endian branches",
+        "04423d1 cartridge: fix the size test that rejected 512 KB carts",
+        "a90094e Allocate the screen buffer at the height ANTIC actually uses",
+        "89bcbd4 Do the frame blend lerp with a single shift",
+        "7c2368d Fix RGB565 green channel packing"
+      ]
     },
     "atari800": {
       "kind": "bundled",
@@ -70,7 +80,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/libretro-atari800/commits"
+      "changelogUrl": "https://github.com/libretro/libretro-atari800/commits",
+      "changes": [
+        "4bbc6e4 Audio: with Stereo POKEY off, the one POKEY in both channels (the output is opened as stereo, so the engine ran two c...",
+        "05debff CX85 keypad: each digit on its own key (#159)",
+        "3d31203 PS2: the palette in ABGR1555 like the rest of the 16-bit drawing, and the original POKEY sound engine by default (#15...",
+        "7949753 Light gun (XG-1): a port set to ATARI Light Gun takes the frontend's light gun or pointer as the light pen position, ...",
+        "05d4233 5200 keypad: any key on the RetroPad's Y, X, Select, L, R, L2, R2 and L3 buttons (core options), so 4, 5, 6, 8 and 9 ...",
+        "14733ae Keep the tape's place and the boot keys in the save state (#152)",
+        "e992215 Keep a disk's path whole in a save state (#150)",
+        "c08101d Boot tapes and TOSEC [BASIC], [OSb] and (PAL) dumps as they need (#149)"
+      ]
     },
     "azahar": {
       "kind": "downloadable",
@@ -84,7 +104,17 @@
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/azahar-emu/azahar/releases"
+      "version": "2127.1.1",
+      "changelogUrl": "https://github.com/azahar-emu/azahar/releases/tag/2127.1.1",
+      "changes": [
+        "Azahar 2127.1.1 is an unscheduled fix release for the 2127 branch. It addresses an issue with the Disable Right Eye Rendering feature whi...",
+        "Users are advised to update as soon as is convenient. See the changelog below for details.",
+        "Azahar 2127.1.1 Changelog",
+        "All",
+        "Fixed a regression first seen in version 2127.0 which prevented the Disable Right Eye Rendering option from functioning correctly. | @Pab...",
+        "Users who previously had this feature enabled may have noticed a loss of performance after updating to a version with the regression pres...",
+        "The Disable Right Eye Rendering feature has been completely rewritten, now featuring broader game compatibility due to improved stability..."
+      ]
     },
     "bluemsx": {
       "kind": "bundled",
@@ -119,7 +149,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/blueMSX-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/blueMSX-libretro/commits",
+      "changes": [
+        "75de53a Microchip24x00: save writeCounter and restore isWriting in states",
+        "6434be7 WD2793: drop the diskTracksN load fallback",
+        "64b460c WD2793: load the per-drive track positions under the name they are saved",
+        "f44bade Merge pull request #209 from sunlollyking/save-cartridge-ram",
+        "0bad14d Merge pull request #208 from sunlollyking/sunriseide-v2-option",
+        "112fa56 Merge pull request #210 from sunlollyking/loadstate-sram-writable",
+        "51d3140 Fix SRAM filename bounds and repeated content loads",
+        "9e3e1ef libretro: write cartridge SRAM out when a game is unloaded"
+      ]
     },
     "citra": {
       "kind": "bundled",
@@ -140,7 +180,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/citra/commits"
+      "changelogUrl": "https://github.com/libretro/citra/commits",
+      "changes": [
+        "ffd1281 Merge pull request #143 from sunlollyking/no-gnu-unique",
+        "44d460b Merge pull request #142 from sunlollyking/install-libretro-core",
+        "0cc7c26 libretro: Build without GNU unique symbols",
+        "dfa5aa7 Install the libretro core",
+        "a0483e9 Merge pull request #140 from cscd98/mingw2-fix",
+        "4e40ad7 libretro: build fix for glslang",
+        "4eac08e Merge pull request #139 from cscd98/mingw-fix",
+        "ae9724e libretro: fix stat64 default in newer gcc"
+      ]
     },
     "desmume": {
       "kind": "bundled",
@@ -175,7 +225,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/TASEmulators/desmume/commits"
+      "changelogUrl": "https://github.com/TASEmulators/desmume/commits",
+      "changes": [
+        "b549f71 movie.cpp: Fix reading the ROM checksum. (Fixes #1000.)",
+        "343040f Add some utility functions to read some emulation states.",
+        "692b31e Cocoa Port: Do some random refactoring and code cleanup.",
+        "40eafed Cocoa Port: Oops! Fix some comments in ClientDisplayPresenterProperties that were left incomplete in the last commit....",
+        "3c4b95a Cocoa Port: Refactor ClientDisplayPresenterProperties to handle more display view information.",
+        "559bf21 CI: Update github action runners for macOS builds to use macos-15.",
+        "334a9a8 Cocoa Port: Fix a display view sizing bug where resizing a display window or switching into full screen on a monitor ...",
+        "fc504ee Cocoa Port: Mark DeSmuME.app as one that doesn't need NSPrefersDisplaySafeAreaCompatibilityMode."
+      ]
     },
     "dolphin": {
       "kind": "downloadable",
@@ -196,7 +256,17 @@
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/libretro/dolphin/commits"
+      "changelogUrl": "https://github.com/libretro/dolphin/commits",
+      "changes": [
+        "e322f66 Merge pull request #484 from RetroXR/libretro-sensor-idx-nunchuck",
+        "255dd77 Merge pull request #549 from cscd98/nightly-vfs-bug",
+        "d9081ac libretro: move options and vfs to retro_set_environment due to retroarch breaking change",
+        "66244e6 Merge pull request #547 from davi19/override-game-hacks",
+        "92f5994 \ud83e\udd16 Libretro: option to ignore per-game INI overrides of EFB access, EFB to texture and VI skip",
+        "ef51acd Merge pull request #546 from cscd98/macos",
+        "8c55309 libretro: don't treat failing to load vulkan library on apple devices as fatal",
+        "09b3ef0 Merge pull request #544 from cscd98/2609a-b-hotfix"
+      ]
     },
     "dosbox_pure": {
       "kind": "bundled",
@@ -231,7 +301,10 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/schellingb/dosbox-pure/commits"
+      "changelogUrl": "https://github.com/schellingb/dosbox-pure/commits",
+      "changes": [
+        "99ddb85 project moved"
+      ]
     },
     "fbneo": {
       "kind": "bundled",
@@ -266,7 +339,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/FBNeo/commits"
+      "changelogUrl": "https://github.com/libretro/FBNeo/commits",
+      "changes": [
+        "d6aa371 (libretro) composite layered artwork through video_views (#1135)",
+        "6e5e7a8 (libretro) update files",
+        "c258265 Merge branch 'finalburnneo-master'",
+        "e4b7a12 Merge branch 'master' of https://github.com/finalburnneo/FBNeo into finalburnneo-master",
+        "11e9447 namcos22, spot light and alpine racer 2 snow melt fixes [dukeeeey]",
+        "49beb61 Merge branch 'master' of https://github.com/finalburnneo/FBNeo",
+        "aa8204b cheat fixes for libretro",
+        "8dc71ab burn_artwork.cpp: let drivers supply a built-in color overlay (#2974)"
+      ]
     },
     "fceumm": {
       "kind": "bundled",
@@ -301,7 +384,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/libretro-fceumm/commits"
+      "changelogUrl": "https://github.com/libretro/libretro-fceumm/commits",
+      "changes": [
+        "fb919fb ntsc: include the intrinsics header before restrict is defined",
+        "77468e5 x6502: a cycle only advances timestamp",
+        "8997c2b ntsc: SSE2 and NEON blitter, bit-exact with the scalar one",
+        "86f0eea sound: keep the high-quality filter history in savestates",
+        "a1bf254 sound: high-quality channels add each span between wave steps at once",
+        "3db6442 filter: run the resampling taps forward",
+        "2a2adba sound: low-quality mixer adds each span between channel events at once",
+        "141bca3 x6502: one opcode-scrambling test per instruction, overclock read once"
+      ]
     },
     "flycast": {
       "kind": "bundled",
@@ -336,7 +429,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/flyinghead/flycast/commits"
+      "changelogUrl": "https://github.com/flyinghead/flycast/commits",
+      "changes": [
+        "ec8e714 Fetch translations & Recreate libretro_core_options_intl.h",
+        "fbe185a android: get rid of delayed stopping in !threaded mode",
+        "3ca6089 Fetch translations & Recreate libretro_core_options_intl.h",
+        "b23179c libretro: pace threaded rendering by vblank with Vblank Pacing",
+        "d023ffa dx11 oit: don't call super::resize() when rendering to texture",
+        "a6d31a4 libretro: Nintendo Switch 2 (libounce) build",
+        "9f4baa9 Fetch translations & Recreate libretro_core_options_intl.h",
+        "fa00daa Another website link"
+      ]
     },
     "gambatte": {
       "kind": "bundled",
@@ -371,7 +474,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/gambatte-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/gambatte-libretro/commits",
+      "changes": [
+        "c0d68b5 Fetch translations & Recreate libretro_core_options_intl.h",
+        "c29be25 test: run the link cable and infrared proofs in CI",
+        "5f2187c libretro: answer a link cable clock with the peer's byte",
+        "8219b3f libretro: declare the state's variable size while linked",
+        "bf2b9ca libretro: sync libretro.h from RetroArch",
+        "90ed30e libretro: link cable and infrared over the frontend's link interface (#292)",
+        "b343fa7 libretro: keep the frame-blend history across a state load",
+        "4678601 state: lend a Game Boy only the VRAM bank it has"
+      ]
     },
     "gearcoleco": {
       "kind": "bundled",
@@ -406,7 +519,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/drhelius/Gearcoleco/commits"
+      "changelogUrl": "https://github.com/drhelius/Gearcoleco/commits",
+      "changes": [
+        "822b7da Open debugger entry dialogs near the pointer",
+        "7f0966c Improve symbol navigation in the debugger",
+        "f453ff7 Show effective addresses in the disassembler",
+        "7713b07 Isolate build objects and track header and flag changes",
+        "d931ed5 Prevent MCP frame waits from blocking the key mapper",
+        "31b9272 Bump version to 1.8.3",
+        "f5b3014 Recover from failed OpenGL context switches",
+        "1888643 Report AVI recording failures and final frame counts"
+      ]
     },
     "gearsystem": {
       "kind": "bundled",
@@ -441,7 +564,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/drhelius/Gearsystem/commits"
+      "changelogUrl": "https://github.com/drhelius/Gearsystem/commits",
+      "changes": [
+        "6827473 Open debugger entry dialogs near the pointer",
+        "3299a0c Improve symbol navigation in the debugger",
+        "c7fb5f3 Show effective addresses in the disassembler",
+        "81ce7fa Isolate build objects and track header and flag changes",
+        "7191b43 Bump version to 3.9.28",
+        "df9b594 Recover from failed OpenGL context switches",
+        "a9854d7 Report AVI recording failures and final frame counts",
+        "83b9020 Keep AVI video in sync with audio across refresh rate changes"
+      ]
     },
     "genesis_plus_gx": {
       "kind": "bundled",
@@ -476,7 +609,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/Genesis-Plus-GX/commits"
+      "changelogUrl": "https://github.com/libretro/Genesis-Plus-GX/commits",
+      "changes": [
+        "51348f6 libretro: fix shared specs included twice (#422)",
+        "2be39db libretro: update switch 2 build for newest SDK (#421)",
+        "099c962 libretro: add libounce (switch 2) (#420)",
+        "4fd32ef Fetch translations & Recreate libretro_core_options_intl.h",
+        "b9c2316 libretro: define ALIGN_LONG for 32-bit ARM unix builds (#415)",
+        "4dbab74 zlib: Fix old-style-definition warnings",
+        "2e26f39 Add non-default makefile echo",
+        "c4dcdeb Merge branch 'master' of https://github.com/ekeeke/Genesis-Plus-GX into sync"
+      ]
     },
     "handy": {
       "kind": "bundled",
@@ -511,7 +654,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/libretro-handy/commits"
+      "changelogUrl": "https://github.com/libretro/libretro-handy/commits",
+      "changes": [
+        "bc55d46 libretro: add webOS to CI (#124)",
+        "ae216ac add linux-aarch64 build (#123)",
+        "fca2392 add lyx loading extension (#122)",
+        "4e9e072 Update compilation.yml",
+        "205e45e tvos: properly set min supported version (#121)",
+        "15d3c87 Update Makefile (#120)",
+        "65d6b86 Merge pull request #119 from RobLoach/patch-2",
+        "e918e40 info: Add .lyx as a valid Lynx file extension"
+      ]
     },
     "mame2003_plus": {
       "kind": "bundled",
@@ -546,7 +699,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/mame2003-plus-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/mame2003-plus-libretro/commits",
+      "changes": [
+        "457f5c7 Merge pull request #2256 from grant2258/nvram",
+        "6428281 fix loads",
+        "b696b6d add 16/32 nvram helpers",
+        "d4b3697 Mention Astrocade",
+        "14c10bd Astrocade: update from #2252 on master's code (Professor Pac-Man playable, stereo) (#2253)",
+        "bb6b329 IGS PGM2: Oriental Legend 2, Knights of Valour 2 New Legend, DoDonPachi Dai-Ou-Jou Tamashii, Knights of Valour 3, The...",
+        "d2231ed Generate XML DAT: write it a slice per frame, with an OSD message whe\u2026 (#2250)",
+        "069769f Fix the C89/gnu89 builds (Android, MSVC 2005/2010, consoles): INLINE is static __inline (#2248)"
+      ]
     },
     "mednafen_ngp": {
       "kind": "bundled",
@@ -581,7 +744,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/beetle-ngp-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/beetle-ngp-libretro/commits",
+      "changes": [
+        "a50d5ac Add support for 16KB pages on Android. (#119)",
+        "e7e8cee libretro: add core options v2 categories with legacy fallback (#115)",
+        "0c81ce8 libretro: add webOS to CI (#117)",
+        "9abe025 add linux-aarch64 build (#116)",
+        "139fe34 tvos: properly set min supported version (#114)",
+        "09869bb Updated vfs.h to match current libretro common (#112)",
+        "98b3ed6 Update Makefile (#113)",
+        "673c3d9 Merge pull request #110 from JoeOsborn/fix-emscripten"
+      ]
     },
     "mednafen_pce_fast": {
       "kind": "bundled",
@@ -616,7 +789,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/beetle-pce-fast-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/beetle-pce-fast-libretro/commits",
+      "changes": [
+        "2e08e70 Fetch translations & Recreate libretro_core_options_intl.h",
+        "4cf066e Fetch translations & Recreate libretro_core_options_intl.h",
+        "2de1ce1 Fetch translations & Recreate libretro_core_options_intl.h",
+        "4eee99c Fetch translations & Recreate libretro_core_options_intl.h",
+        "3f946f2 Fetch translations & Recreate libretro_core_options_intl.h",
+        "1c693c6 libretro: second point as int32_t to match function call (#248)",
+        "178350b libretro: fix var point, should be int32_t as used by VFLOAT_MULTI (#247)",
+        "a199dd4 Fetch translations & Recreate libretro_core_options_intl.h"
+      ]
     },
     "mednafen_supergrafx": {
       "kind": "bundled",
@@ -651,7 +834,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/beetle-supergrafx-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/beetle-supergrafx-libretro/commits",
+      "changes": [
+        "9c11dcd retro_miscellaneous.h: use <emmintrin.h> for retro_cpu_relax on MSVC",
+        "eabaaa4 libretro-common: dir_list: compare names without strcasecmp",
+        "4d51dc2 cdrom: read CHD images with libretro-common's rchd",
+        "741c569 libretro-common: resync from RetroArch afb4e85",
+        "3c6fcd3 libretro: add webOS to CI (#144)",
+        "3442f44 add Miyoo (arm32) platform (#142)",
+        "6d8d038 add linux-aarch64 build (#143)",
+        "a776133 Fetch translations & Recreate libretro_core_options_intl.h"
+      ]
     },
     "mednafen_vb": {
       "kind": "bundled",
@@ -686,7 +879,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/beetle-vb-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/beetle-vb-libretro/commits",
+      "changes": [
+        "3d8052c v810: load and store whole words directly in fast mode",
+        "e907dc5 libretro: write save states straight into the frontend's buffer",
+        "5efd599 v810: skip idle XPSTTS polling loops in fast mode (#100)",
+        "d00d77e v810: load and store plain memory directly in fast mode (#99)",
+        "854d619 vip: write one-eye and uniform anaglyph frames without per-column lookups (#98)",
+        "3d3ec5a vip: skip fully transparent background character rows at window edges (#97)",
+        "6cbf3d9 vip: convert the instant display frame row by row",
+        "ed25f80 vip: draw background and object character rows from lookup tables"
+      ]
     },
     "mednafen_wswan": {
       "kind": "bundled",
@@ -721,7 +924,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/beetle-wswan-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/beetle-wswan-libretro/commits",
+      "changes": [
+        "4b01295 minor wording nitpick (#104)",
+        "0db0832 Remove all libm usage; make the audio value chain integer-exact",
+        "812b88d v30mz: Fix unused-but-set warnings in AAM/AAD, C89 comment hygiene",
+        "a58f7e4 Rewrite mempatcher in C, reduce to the used API, drop C++ runtime",
+        "d049b53 Implement retro_cheat_set/retro_cheat_reset",
+        "e361d91 Expose owner profile and language as core options",
+        "e572fc5 Serialize presentation-chain A/V state for loadstate determinism",
+        "3d5644b Fix undefined left shift of negative samples in low-pass filter"
+      ]
     },
     "melonds": {
       "kind": "bundled",
@@ -756,7 +969,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/JesseTG/melonds-ds/commits"
+      "changelogUrl": "https://github.com/JesseTG/melonds-ds/commits",
+      "changes": [
+        "f394adb Release 1.4.0",
+        "db97f2b Merge branch 'main' of https://github.com/JesseTG/melonds-ds",
+        "019a453 Fix a linker error, release 1.3.1",
+        "a249dfc Use a newer version of GCC for the libretro Windows build",
+        "f61a17b Enable LTO on the Android build",
+        "31fb07b Release 1.3.0",
+        "d9a0af1 libretro: add armeabi-v7a for play store compatibility",
+        "c3b5d09 Shorten a test case that keeps timing out on macOS"
+      ]
     },
     "mgba": {
       "kind": "bundled",
@@ -791,7 +1014,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/mgba-emu/mgba/commits"
+      "changelogUrl": "https://github.com/mgba-emu/mgba/commits",
+      "changes": [
+        "e86d28f Qt: Update translation (Korean)",
+        "80b0330 Qt: Update translation (Polish)",
+        "e9f2f7a Res: Update patrons",
+        "d1ffd58 Qt: Fix clearing background image",
+        "7a28684 Qt: Ensure SDL event queue doesn't fill up (fixes #3945)",
+        "25bba72 CONTRIBUTING: I'm so tired. Go away.",
+        "568c431 GBA Serialize: Load BIOS prefetch even when zero",
+        "b15f88d libretro: Format a log message only once it will be passed on"
+      ]
     },
     "mupen64plus_next_gles3": {
       "kind": "bundled",
@@ -826,7 +1059,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/mupen64plus-libretro-nx/commits"
+      "changelogUrl": "https://github.com/libretro/mupen64plus-libretro-nx/commits",
+      "changes": [
+        "8623e49 GLideN64: Don't open an EGL display the core doesn't own",
+        "15bada8 [CI/CD] Add Linux ARM 64-bit",
+        "12edd2c Fix Android dynarec offsets and stale ARM64 headers",
+        "4bc73fb git subrepo push mupen64plus-core",
+        "9d5366c libretro: generate asm_defines for android, update platform vars",
+        "fa9b3ce Stub dead code and bump version to 3.0",
+        "14aba08 Yeet outdated headers",
+        "0c24495 git subrepo clone --force ../mupen64plus-core mupen64plus-core/"
+      ]
     },
     "opera": {
       "kind": "bundled",
@@ -861,7 +1104,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/opera-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/opera-libretro/commits",
+      "changes": [
+        "ad9d717 MADAM: cull back-facing texels of arbitrary-mapped cels",
+        "973f5dd retro_cdimage: avoid broken mapping hints on legacy frontend VFS",
+        "655f7a0 MADAM: charge the spec's 44 ticks per CCoB",
+        "821b759 Overclock the whole system and add a CEL engine speed option",
+        "36c43d8 Merge pull request #296 from cscd98/libounce",
+        "d6c98a7 libretro: add Switch 2 (libounce) to CI",
+        "e01f1dc Resync libretro-common",
+        "45fb446 AGENTS.md: the rules for changing this core"
+      ]
     },
     "pcsx_rearmed": {
       "kind": "bundled",
@@ -896,7 +1149,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/pcsx_rearmed/commits"
+      "changelogUrl": "https://github.com/libretro/pcsx_rearmed/commits",
+      "changes": [
+        "e18c574 cheats: DuckStation 90/A7 code types, code patches reach the dynarec",
+        "7392607 Merge branch 'master' (Dec 07 2026) into libretro",
+        "017d2fe cdrom: lessen effects of reset/init",
+        "48c793c cdrom: fix seek getting stuck",
+        "25ca97a tests: cdrom: Pause resent during a SeekL until it is accepted",
+        "cc7439d libretro: save states: do not skip a memory block that sits at address 0",
+        "a4f5fc3 tests: some adjustment",
+        "921faa0 Merge branch 'master' (Dec 01 2026) into libretro"
+      ]
     },
     "picodrive": {
       "kind": "bundled",
@@ -931,7 +1194,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/picodrive/commits"
+      "changelogUrl": "https://github.com/libretro/picodrive/commits",
+      "changes": [
+        "dbdec26 libretro: memory map for Master System and Game Gear",
+        "1890c29 Merge pull request #272 from cscd98/psp-fix",
+        "f7022ff libretro: fix missing psp include",
+        "ab02114 Merge pull request #269 from cscd98/wiiu",
+        "2bdeb70 libretro: remove mwup from wiiu and add __wiiu__",
+        "733c711 pico: implement ROM mirroring for small cartridges",
+        "e254092 webOS: remove CYCLONE_CC/CXX as not needed anymore",
+        "b0c0051 cyclone: use quotes for when using ccache"
+      ]
     },
     "pokemini": {
       "kind": "bundled",
@@ -966,7 +1239,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/PokeMini/commits"
+      "changelogUrl": "https://github.com/libretro/PokeMini/commits",
+      "changes": [
+        "132111b Add libretro README",
+        "0cc11f9 Update libretro-common and port savestate code to new memstream API",
+        "bb009b1 Merge pull request #65 from cscd98/webos-cli",
+        "758b013 libretro: add webOS to CI",
+        "1e17b92 Merge pull request #64 from warmenhoven/warmenhoven/pr/linux-aarch64",
+        "591f361 add linux-aarch64 build",
+        "1909580 Merge pull request #63 from sylverb/fix_savestates",
+        "f534d9c Savestates : Fix code after POKELOADSS_END macro call. As this"
+      ]
     },
     "ppsspp": {
       "kind": "bundled",
@@ -1001,7 +1284,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/hrydgard/ppsspp/commits"
+      "changelogUrl": "https://github.com/hrydgard/ppsspp/commits",
+      "changes": [
+        "ee224a7 Merge pull request #23579 from hrydgard/coretiming-overdue-report",
+        "7a4ba04 Merge pull request #23581 from hrydgard/crash-report-adhoc-state",
+        "b575c58 Merge pull request #23580 from hrydgard/unify-shader-cache-version",
+        "b4794cc Reporting: Send the ad hoc state with crash reports",
+        "2c56a93 GPU: Use one version number for the GL, Vulkan and Metal shader caches",
+        "d9a0640 Merge pull request #23578 from hrydgard/play-crash-fixes-10",
+        "e951535 Merge pull request #23577 from hrydgard/misc-fixes",
+        "19e776f CoreTiming: Report the event and how far overdue it is when nesting is capped"
+      ]
     },
     "prosystem": {
       "kind": "bundled",
@@ -1036,7 +1329,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/prosystem-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/prosystem-libretro/commits",
+      "changes": [
+        "8a88014 fix \"CORETONE\" CDF loading (#92)",
+        "363b6df support multiple POKEY addresses and fix polynomial counters (#89)",
+        "7914579 updates for improved compatibility with large carts and homebrews like Pac-Man Collection - 40th Anniversary Edition ...",
+        "234523c Add support for 16KB pages on Android. (#91)",
+        "3f465db libretro: add webOS to CI (#88)",
+        "980edb3 libretro: add core options v2 categories with legacy fallback (#86)",
+        "c1274aa add linux-aarch64 build (#87)",
+        "acae250 tvos: properly set min supported version (#84)"
+      ]
     },
     "snes9x": {
       "kind": "bundled",
@@ -1071,7 +1374,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/snes9x/commits"
+      "changelogUrl": "https://github.com/libretro/snes9x/commits",
+      "changes": [
+        "af870e0 DSP-1: speed up the byte handlers and the projection",
+        "06e199a DSP-4: keep the output buffer in bounds, remove undefined behaviour",
+        "961ed39 tests: check that a DSP-1 read past the result returns $80",
+        "690f65d DSP-1: remove undefined behaviour from the maths",
+        "f79edac AGENTS.md: describe the tests directory",
+        "6563c78 Merge pull request #316 from Ryunam/overclock",
+        "b91fb74 libretro: refresh the FastROM speed when the overclock toggles",
+        "204ea1c Resync libretro-common and libretro.h, add AGENTS.md"
+      ]
     },
     "stella": {
       "kind": "bundled",
@@ -1106,7 +1419,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/stella-emu/stella/commits"
+      "changelogUrl": "https://github.com/stella-emu/stella/commits",
+      "changes": [
+        "56a6dda libretro: Reuse one Serializer for state save/load, instead of allocating",
+        "823b3c6 Savestates now include the sub-frame input window, so a load replays exactly.",
+        "4e87d26 libretro: Fix crash, hang and phosphor option at load.",
+        "42b6d8e Updated WhatsNewDialog for summary of new stuff in 8.0 release.",
+        "d0f0e74 Fixed confusing wording in Linux build script.",
+        "07a7224 Consolidate Linux release build for AppImage and deb package.",
+        "7004c5b Support building debian file with a locally installed SDL3.",
+        "b110281 Clean up doc install in debian release builds."
+      ]
     },
     "swanstation": {
       "kind": "downloadable",
@@ -1141,7 +1464,17 @@
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/libretro/swanstation/commits"
+      "changelogUrl": "https://github.com/libretro/swanstation/commits",
+      "changes": [
+        "c79458a GPU: reject poly-lines whose command is not a poly-line, test GPU state validation",
+        "f78ad1a Merge pull request #196 from acts-1631/validate-gpu-polyline-state",
+        "2446aa9 GPU: reject empty in-progress polylines",
+        "631f0fb Timing events: reject events already due, test event state validation",
+        "a812770 Merge pull request #191 from acts-1631/validate-crtc-state-timing",
+        "7e1163a MDEC: reject unknown and orphaned states, test state validation",
+        "7b5b16c Merge pull request #190 from acts-1631/validate-mdec-state",
+        "cc94ebc Vulkan: create the device through the frontend (negotiation v2)"
+      ]
     },
     "vecx": {
       "kind": "bundled",
@@ -1176,7 +1509,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/libretro-vecx/commits"
+      "changelogUrl": "https://github.com/libretro/libretro-vecx/commits",
+      "changes": [
+        "dccff54 Merge pull request #68 from sunlollyking/hw-context-at-load",
+        "d39dcac Request the hardware context when a game loads",
+        "8f671cc libretro: add webOS to CI (#66)",
+        "1906c7e Merge pull request #65 from warmenhoven/warmenhoven/pr/linux-aarch64",
+        "3373526 add linux-aarch64 build",
+        "eacee1f add webOS to Makefile.libretro (#64)",
+        "841229a Merge pull request #62 from smp79/glvnd",
+        "84c3fe5 Add modern GLVND support for UNIX platform"
+      ]
     },
     "virtualjaguar": {
       "kind": "bundled",
@@ -1211,7 +1554,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/virtualjaguar-libretro/commits"
+      "changelogUrl": "https://github.com/libretro/virtualjaguar-libretro/commits",
+      "changes": [
+        "c914657 ci(pages): notify IndexNow of changes after successful Pages deployments (#1356)",
+        "f0f6e0e fix(pages): build default-branch deployments from develop (#1345)",
+        "128e158 Merge pull request #1301 from libretro/release/v3.16.0",
+        "adf7746 fix: Switch build of budboot, and clang-tidy on the bus profiler",
+        "a92eabd docs: cover #1302, #1305 and #1306 in the v3.16.0 notes",
+        "f7f7da5 Merge branch 'develop' into release/v3.16.0",
+        "ed28046 Merge pull request #1307 from libretro/ci/tier1-checkered-flag",
+        "b88e28e fix(roms): stop short publishes and symlinked archives in the Tier-1 store"
+      ]
     },
     "vita3k": {
       "kind": "downloadable",
