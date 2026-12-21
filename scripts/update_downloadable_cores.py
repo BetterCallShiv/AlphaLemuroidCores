@@ -33,7 +33,7 @@ UPSTREAM_REPOS = {
     "azahar": "azahar-emu/azahar",
     "swanstation": "libretro/swanstation",
     "dolphin": "libretro/dolphin",
-    "vita3k": "WizzardSK/vita3k-libretro",
+    "vita3k": "BetterCallShiv/vita3k-libretro",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
     "bluemsx": "libretro/blueMSX-libretro",
@@ -75,6 +75,17 @@ DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k")
 DOWNLOADABLE_ABIS = {
     "dolphin": ("arm64-v8a", "x86_64"),
     "vita3k": ("arm64-v8a", "x86_64"),
+}
+
+GITHUB_RELEASE_OVERRIDES = {
+    "vita3k": {
+        "repo": "BetterCallShiv/vita3k-libretro",
+        "tag": "android-latest",
+        "assets": {
+            "arm64-v8a": "vita3k_libretro_android-arm64-v8a.zip",
+            "x86_64": "vita3k_libretro_android-x86_64.zip",
+        },
+    },
 }
 
 
@@ -229,6 +240,42 @@ def fetch_azahar_targets(release):
             "release": release,
         }
     ]
+
+
+def fetch_github_release_override_targets(core, override):
+    repo = override["repo"]
+    tag = override["tag"]
+    try:
+        release = json.loads(
+            http_get(
+                f"https://api.github.com/repos/{repo}/releases/tags/{tag}",
+                github_headers(),
+            ).decode("utf-8")
+        )
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            print(f"  Skipping {core}: release '{tag}' not published on {repo} yet (HTTP 404)")
+            return []
+        raise
+    assets_by_name = {a.get("name"): a for a in release.get("assets", []) if a.get("name")}
+    targets = []
+    for abi, asset_name in override["assets"].items():
+        asset = assets_by_name.get(asset_name)
+        if not asset:
+            raise RuntimeError(f"Asset '{asset_name}' not found in {repo} release '{tag}'")
+        targets.append(
+            {
+                "core": core,
+                "kind": "downloadable",
+                "abi": abi,
+                "url": asset["browser_download_url"],
+                "source_label": f"{repo} {tag}",
+                "dest_paths": [pathlib.Path(f"downloadable_cores/{core}/{abi}/{core}_libretro_android.so.zip")],
+                "is_zip": True,
+                "inner_name": f"lib{core}_libretro_android.so",
+            }
+        )
+    return targets
 
 
 def fetch_downloadable_buildbot_targets(core):
@@ -552,6 +599,8 @@ def main():
         if core == "azahar":
             azahar_release = fetch_azahar_release()
             targets.extend(fetch_azahar_targets(azahar_release))
+        elif core in GITHUB_RELEASE_OVERRIDES:
+            targets.extend(fetch_github_release_override_targets(core, GITHUB_RELEASE_OVERRIDES[core]))
         else:
             targets.extend(fetch_downloadable_buildbot_targets(core))
     for core in selected_bundled:

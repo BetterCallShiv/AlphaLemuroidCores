@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T18:59:56Z",
+  "generatedAt": "2026-12-21T22:28:42Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -1568,33 +1568,33 @@
     },
     "vita3k": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-21T14:25:10Z",
+      "updatedAt": "2026-12-21T22:28:42Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "b1053959e2c0cf67c4010d275f3bf019d6b899153645b24ab84b8ade9e6a0aa7",
-          "soSize": 32755792,
-          "downloadSize": 12048300,
+          "sha256": "6839992bbf07acae6d3735f830190e858fb9a13f61aa7ba139fe84f98ce79ac0",
+          "soSize": 32763232,
+          "downloadSize": 12051439,
           "urlPath": "downloadable_cores/vita3k/arm64-v8a/vita3k_libretro_android.so.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "0863c6a015c4e0d8d52b9a3b636be386d594b5b723f07d206c0be26a99ce4715",
-          "soSize": 36398360,
-          "downloadSize": 12806440,
+          "sha256": "83af75554e996549999f00eb0e4834b0c3405189a01b27230845ed4606129360",
+          "soSize": 36410904,
+          "downloadSize": 12808810,
           "urlPath": "downloadable_cores/vita3k/x86_64/vita3k_libretro_android.so.zip",
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/WizzardSK/vita3k-libretro/commits",
+      "changelogUrl": "https://github.com/BetterCallShiv/vita3k-libretro/commits",
       "changes": [
+        "fc36b5d Fix YAML condition in publish-android job",
+        "220d393 Build Android only on push and publish release assets",
+        "4e41b1c Fix bundled NoNpDrm patch and DLC PFS decryption",
         "499b742 Fetch translations & Recreate libretro_core_options_intl.h",
         "9e0f0fd Fetch translations & Recreate libretro_core_options_intl.h",
         "2c8bfc3 README: only the system firmware is required; the preinstalled package and the fonts are optional (Craig)",
         "4ff9524 Fetch translations & Recreate libretro_core_options_intl.h",
-        "5ca83a8 Fetch translations & Recreate libretro_core_options_intl.h",
-        "f68e99d Fetch translations & Recreate libretro_core_options_intl.h",
-        "5ea23b1 AGENTS.md: changelog entries go under month headings, not Unreleased",
-        "6523788 Changelog: month headings instead of Unreleased"
+        "5ca83a8 Fetch translations & Recreate libretro_core_options_intl.h"
       ]
     },
     "yabasanshiro": {
