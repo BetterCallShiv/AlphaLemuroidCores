@@ -65,7 +65,7 @@ jobs:
       - name: Check for changed core files
         id: diff
         run: |
-          if [ -n "$(git status --porcelain downloadable_cores bundled-cores lemuroid_core_*)" ]; then
+          if [ -n "$(git status --porcelain downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloadable_cores bundled-cores lemuroid_core_*
+          git add downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json
           git commit -m "Update libretro cores"
           git push origin HEAD:main
 
@@ -89,7 +89,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add downloadable_cores bundled-cores lemuroid_core_*
+          git add downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json
           git commit -m "Update libretro cores"
           git push --force origin "$BRANCH"
           EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')

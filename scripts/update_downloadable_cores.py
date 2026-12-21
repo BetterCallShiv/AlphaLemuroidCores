@@ -1,4 +1,5 @@
 import argparse
+import datetime
 import hashlib
 import io
 import json
@@ -268,6 +269,27 @@ def fetch_bundled_buildbot_targets(core):
     ]
 
 
+MAX_MANIFEST_CHANGES = 8
+
+
+def extract_release_change_lines(body):
+    lines = []
+    for raw in (body or "").splitlines():
+        text = raw.strip()
+        if not text or text.startswith("![") or text.startswith("---") or text.startswith("```"):
+            continue
+        while text and text[0] in "#*-•>":
+            text = text[1:].strip()
+        if not text or len(text) < 3:
+            continue
+        if len(text) > 140:
+            text = text[:137].rstrip() + "..."
+        lines.append(text)
+        if len(lines) >= MAX_MANIFEST_CHANGES:
+            break
+    return lines
+
+
 def fetch_upstream_changelog(core, since_iso, azahar_release=None):
     repo = UPSTREAM_REPOS.get(core)
     if not repo:
@@ -279,9 +301,11 @@ def fetch_upstream_changelog(core, since_iso, azahar_release=None):
         if len(body) > 4000:
             body = body[:4000].rstrip() + "\n\n...(truncated — see full release notes)"
         return {
+            "core": core,
             "repo": repo,
             "heading": f"{core} ({tag})",
             "url": url,
+            "changes": extract_release_change_lines(azahar_release.get("body") or ""),
             "markdown": f"[Release {tag}]({url})\n\n{body}" if body else f"[Release {tag}]({url})",
         }
 
@@ -302,13 +326,16 @@ def fetch_upstream_changelog(core, since_iso, azahar_release=None):
             used_since = False
     except Exception as exc:
         return {
+            "core": core,
             "repo": repo,
             "heading": f"{core} ({repo})",
             "url": f"https://github.com/{repo}/commits",
+            "changes": [],
             "markdown": f"Could not fetch commits from `{repo}` ({exc}). See [upstream commits](https://github.com/{repo}/commits).",
         }
 
     lines = []
+    changes = []
     if used_since and since_iso:
         lines.append(f"Commits in [`{repo}`](https://github.com/{repo}/commits) since `{since_iso[:10]}`:")
     else:
@@ -324,13 +351,17 @@ def fetch_upstream_changelog(core, since_iso, azahar_release=None):
         date = (commit_info.get("committer", {}).get("date") or "")[:10]
         author = commit_info.get("author", {}).get("name") or ""
         lines.append(f"- [`{sha}`]({html_url}) {subject} ({author}, {date})")
+        if subject and len(changes) < MAX_MANIFEST_CHANGES:
+            changes.append(f"{sha} {subject}")
     if len(commits) > 20:
         lines.append(f"- ...and more — see [all commits](https://github.com/{repo}/commits)")
 
     return {
+        "core": core,
         "repo": repo,
         "heading": f"{core} ({repo})",
         "url": f"https://github.com/{repo}/commits",
+        "changes": changes,
         "markdown": "\n".join(lines),
     }
 
@@ -354,16 +385,165 @@ def resolve_selected_cores(scope, cores_arg, bundled_cores):
     return list(DOWNLOADABLE_CORES), list(bundled_cores)
 
 
+MANIFEST_PATH = pathlib.Path("cores_manifest.json")
+MANIFEST_SCHEMA = 1
+
+
+def utc_now_iso():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def read_existing_manifest():
+    if not MANIFEST_PATH.is_file():
+        return {}
+    try:
+        data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        return data.get("cores", {}) if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def normalize_iso_utc(iso_str):
+    if not iso_str:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    except Exception:
+        return iso_str
+
+
+def build_and_write_manifest(bundled_cores, updated_versions=None, updated_cores=None, updated_changelogs=None):
+    updated_versions = updated_versions or {}
+    updated_cores = set(updated_cores or ())
+    updated_changelogs = updated_changelogs or {}
+    existing_cores = read_existing_manifest()
+    now_iso = utc_now_iso()
+    cores_map = {}
+
+    def record_core(core, kind, abi_paths, is_zip):
+        abis = {}
+        latest_updated = None
+        for abi, path in abi_paths:
+            if not path.is_file() or is_symlink_path(path):
+                continue
+            if is_zip:
+                with zipfile.ZipFile(path) as zf:
+                    so_entries = [n for n in zf.namelist() if not n.endswith("/") and n.endswith(".so")]
+                    if not so_entries:
+                        continue
+                    so_bytes = zf.read(so_entries[0])
+                download_size = path.stat().st_size
+            else:
+                so_bytes = path.read_bytes()
+                download_size = len(so_bytes)
+
+            try:
+                validate_so(so_bytes, abi)
+            except ValueError as exc:
+                print(f"  Skipping invalid/placeholder {core} ({abi}) from manifest: {exc}")
+                continue
+
+            file_updated = (
+                now_iso
+                if (core, abi) in updated_cores
+                else (normalize_iso_utc(git_last_modified_iso(path)) or now_iso)
+            )
+            if latest_updated is None or file_updated > latest_updated:
+                latest_updated = file_updated
+
+            abis[abi] = {
+                "sha256": hashlib.sha256(so_bytes).hexdigest(),
+                "soSize": len(so_bytes),
+                "downloadSize": download_size,
+                "urlPath": path.as_posix(),
+                "isZip": is_zip,
+            }
+
+        if not abis:
+            return
+        entry = {
+            "kind": kind,
+            "updatedAt": latest_updated or now_iso,
+            "abis": dict(sorted(abis.items())),
+        }
+        version = updated_versions.get(core)
+        if not version:
+            prev = existing_cores.get(core)
+            if isinstance(prev, dict) and prev.get("version"):
+                prev_abis = prev.get("abis", {})
+                if all(prev_abis.get(a, {}).get("sha256") == info["sha256"] for a, info in abis.items()):
+                    version = prev["version"]
+        if version:
+            entry["version"] = version
+        fresh_cl = updated_changelogs.get(core)
+        if fresh_cl:
+            if fresh_cl.get("url"):
+                entry["changelogUrl"] = fresh_cl["url"]
+            if fresh_cl.get("changes"):
+                entry["changes"] = fresh_cl["changes"]
+        else:
+            prev = existing_cores.get(core)
+            if isinstance(prev, dict):
+                prev_abis = prev.get("abis", {})
+                if all(prev_abis.get(a, {}).get("sha256") == info["sha256"] for a, info in abis.items()):
+                    if prev.get("changelogUrl"):
+                        entry["changelogUrl"] = prev["changelogUrl"]
+                    if isinstance(prev.get("changes"), list) and prev["changes"]:
+                        entry["changes"] = prev["changes"][:MAX_MANIFEST_CHANGES]
+            if "changelogUrl" not in entry:
+                repo = UPSTREAM_REPOS.get(core)
+                if repo:
+                    entry["changelogUrl"] = (
+                        f"https://github.com/{repo}/releases"
+                        if core == "azahar"
+                        else f"https://github.com/{repo}/commits"
+                    )
+        cores_map[core] = entry
+
+    for core in sorted(DOWNLOADABLE_CORES):
+        zip_targets = [
+            (abi, pathlib.Path(f"downloadable_cores/{core}/{abi}/{core}_libretro_android.so.zip"))
+            for abi in DOWNLOADABLE_ABIS.get(core, ALL_ABIS)
+        ]
+        record_core(core, "downloadable", zip_targets, is_zip=True)
+
+    for core in sorted(bundled_cores):
+        so_name = f"lib{core}_libretro_android.so"
+        so_targets = [
+            (abi, pathlib.Path(f"lemuroid_core_{core}/src/main/jniLibs/{abi}/{so_name}"))
+            for abi in ALL_ABIS
+        ]
+        record_core(core, "bundled", so_targets, is_zip=False)
+
+    manifest = {
+        "schema": MANIFEST_SCHEMA,
+        "generatedAt": now_iso,
+        "cores": dict(sorted(cores_map.items())),
+    }
+    tmp_path = MANIFEST_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(MANIFEST_PATH)
+    print(f"Wrote {MANIFEST_PATH} ({len(cores_map)} cores)")
+    return manifest
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--scope", choices=["downloadable", "bundled", "all"], default="all")
     parser.add_argument("--cores", default="")
     parser.add_argument("--summary-file", default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--manifest-only", action="store_true")
     args = parser.parse_args()
 
     GIT_SYMLINKS.update(load_git_symlink_paths())
     bundled_cores = discover_bundled_cores()
+    if args.manifest_only:
+        build_and_write_manifest(bundled_cores)
+        return 0
     selected_downloadable, selected_bundled = resolve_selected_cores(args.scope, args.cores, bundled_cores)
 
     targets = []
@@ -492,6 +672,19 @@ def main():
         summary = summary[:MAX_PR_BODY_CHARS].rstrip() + "\n\n...(truncated for GitHub PR body limit)\n"
 
     print("\n" + summary)
+
+    if not args.dry_run:
+        updated_versions = {}
+        if azahar_release and azahar_release.get("tag_name"):
+            updated_versions["azahar"] = azahar_release["tag_name"]
+        updated_pairs = {(u["core"], u["abi"]) for u in updated}
+        changelog_map = {cl["core"]: cl for cl in changelogs if cl.get("core")}
+        build_and_write_manifest(
+            bundled_cores,
+            updated_versions=updated_versions,
+            updated_cores=updated_pairs,
+            updated_changelogs=changelog_map,
+        )
 
     if args.summary_file:
         pathlib.Path(args.summary_file).write_text(summary, encoding="utf-8")
