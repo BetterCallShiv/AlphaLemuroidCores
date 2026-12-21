@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T18:32:45Z",
+  "generatedAt": "2026-12-21T18:59:56Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -1585,7 +1585,17 @@
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/WizzardSK/vita3k-libretro/commits"
+      "changelogUrl": "https://github.com/WizzardSK/vita3k-libretro/commits",
+      "changes": [
+        "499b742 Fetch translations & Recreate libretro_core_options_intl.h",
+        "9e0f0fd Fetch translations & Recreate libretro_core_options_intl.h",
+        "2c8bfc3 README: only the system firmware is required; the preinstalled package and the fonts are optional (Craig)",
+        "4ff9524 Fetch translations & Recreate libretro_core_options_intl.h",
+        "5ca83a8 Fetch translations & Recreate libretro_core_options_intl.h",
+        "f68e99d Fetch translations & Recreate libretro_core_options_intl.h",
+        "5ea23b1 AGENTS.md: changelog entries go under month headings, not Unreleased",
+        "6523788 Changelog: month headings instead of Unreleased"
+      ]
     },
     "yabasanshiro": {
       "kind": "bundled",
@@ -1620,7 +1630,17 @@
           "isZip": false
         }
       },
-      "changelogUrl": "https://github.com/libretro/yabause/commits"
+      "changelogUrl": "https://github.com/libretro/yabause/commits",
+      "changes": [
+        "80f30eb libretro: lend CD sectors held in memory instead of copying them",
+        "af9a8be libretro: give CHD 2048/2336/2324-byte sectors a raw layout",
+        "0897ca7 Merge pull request #335 from LunchBox951/fix-chd-pregap",
+        "bd997a6 libretro: read unstored CHD pregaps as silence, fix CHD lead-out",
+        "cd791a5 libretro: fix CHD reads past a stored pregap",
+        "8926b0c Merge pull request #308 from wszqkzqk/master",
+        "9f69571 Merge pull request #322 from warmenhoven/warmenhoven/pr/linux-aarch64",
+        "7cb15b8 Merge pull request #323 from cscd98/ci-master"
+      ]
     }
   }
 }
