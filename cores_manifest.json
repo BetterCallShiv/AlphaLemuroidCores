@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T22:28:42Z",
+  "generatedAt": "2026-12-22T17:19:42Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -45,6 +45,34 @@
         "a90094e Allocate the screen buffer at the height ANTIC actually uses",
         "89bcbd4 Do the frame blend lerp with a single shift",
         "7c2368d Fix RGB565 green channel packing"
+      ]
+    },
+    "armsx2": {
+      "kind": "downloadable",
+      "updatedAt": "2026-12-22T17:19:42Z",
+      "abis": {
+        "arm64-v8a": {
+          "sha256": "1551dc81f86c3cb51f84cb878027c3dbcb1cabf3e55680232430a1d8460db660",
+          "soSize": 32044152,
+          "downloadSize": 11767249,
+          "urlPath": "downloadable_cores/armsx2/arm64-v8a/armsx2_libretro_android.so.zip",
+          "isZip": true
+        }
+      },
+      "changelogUrl": "https://github.com/BetterCallShiv/ARMSX2/releases/tag/android-latest",
+      "changes": [
+        "f5dba9e Fix hang when closing a stopped game",
+        "b2e6fb0 Add frame callback for achievements",
+        "1a298ed Share PS2 memory with the app",
+        "785eea9 libretro: close the GS when the frontend takes its GL context away",
+        "632f168 libretro: one maximum picture size and one geometry for both renderers",
+        "920476f libretro: size the GL canvas to the picture and tell the frontend its geometry",
+        "75dc43b libretro: shorter Anti-Blur help and Fast Boot comment",
+        "71d4941 libretro: let the Fast Boot option decide the boot"
+      ],
+      "sources": [
+        "https://github.com/ARMSX2/ARMSX2/commit/c1bd6b2a6f3f5d1f204aa04a06629ce9177d1fe1",
+        "https://github.com/BetterCallShiv/ARMSX2/commit/68419a2ddeb98e12db0d740176766b3759380086"
       ]
     },
     "atari800": {
@@ -1568,33 +1596,33 @@
     },
     "vita3k": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-21T22:28:42Z",
+      "updatedAt": "2026-12-22T06:29:22Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "6839992bbf07acae6d3735f830190e858fb9a13f61aa7ba139fe84f98ce79ac0",
-          "soSize": 32763232,
-          "downloadSize": 12051439,
+          "sha256": "a90b81700a5c59b56029ed5832b7ebed77c489a2d30660ab433487fbb30d21fe",
+          "soSize": 32763120,
+          "downloadSize": 12051414,
           "urlPath": "downloadable_cores/vita3k/arm64-v8a/vita3k_libretro_android.so.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "83af75554e996549999f00eb0e4834b0c3405189a01b27230845ed4606129360",
-          "soSize": 36410904,
-          "downloadSize": 12808810,
+          "sha256": "1e6a286eeaf6444b410928d0af3600d9795574bf6d354d08683bb3fde37cac70",
+          "soSize": 36410680,
+          "downloadSize": 12809575,
           "urlPath": "downloadable_cores/vita3k/x86_64/vita3k_libretro_android.so.zip",
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/BetterCallShiv/vita3k-libretro/commits",
+      "changelogUrl": "https://github.com/WizzardSK/vita3k-libretro/commits",
       "changes": [
-        "fc36b5d Fix YAML condition in publish-android job",
-        "220d393 Build Android only on push and publish release assets",
-        "4e41b1c Fix bundled NoNpDrm patch and DLC PFS decryption",
+        "645af91 Fix bundled NoNpDrm patch and DLC PFS decryption (#9)",
         "499b742 Fetch translations & Recreate libretro_core_options_intl.h",
         "9e0f0fd Fetch translations & Recreate libretro_core_options_intl.h",
         "2c8bfc3 README: only the system firmware is required; the preinstalled package and the fonts are optional (Craig)",
         "4ff9524 Fetch translations & Recreate libretro_core_options_intl.h",
-        "5ca83a8 Fetch translations & Recreate libretro_core_options_intl.h"
+        "5ca83a8 Fetch translations & Recreate libretro_core_options_intl.h",
+        "f68e99d Fetch translations & Recreate libretro_core_options_intl.h",
+        "5ea23b1 AGENTS.md: changelog entries go under month headings, not Unreleased"
       ]
     },
     "yabasanshiro": {

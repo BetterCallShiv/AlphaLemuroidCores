@@ -5,6 +5,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import struct
 import subprocess
 import sys
@@ -33,7 +34,8 @@ UPSTREAM_REPOS = {
     "azahar": "azahar-emu/azahar",
     "swanstation": "libretro/swanstation",
     "dolphin": "libretro/dolphin",
-    "vita3k": "BetterCallShiv/vita3k-libretro",
+    "vita3k": "WizzardSK/vita3k-libretro",
+    "armsx2": "ARMSX2/ARMSX2",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
     "bluemsx": "libretro/blueMSX-libretro",
@@ -70,20 +72,20 @@ UPSTREAM_REPOS = {
     "yabasanshiro": "libretro/yabause",
 }
 
-DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k")
+DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k", "armsx2")
 
 DOWNLOADABLE_ABIS = {
     "dolphin": ("arm64-v8a", "x86_64"),
     "vita3k": ("arm64-v8a", "x86_64"),
+    "armsx2": ("arm64-v8a",),
 }
 
 GITHUB_RELEASE_OVERRIDES = {
-    "vita3k": {
-        "repo": "BetterCallShiv/vita3k-libretro",
+    "armsx2": {
+        "repo": "BetterCallShiv/ARMSX2",
         "tag": "android-latest",
         "assets": {
-            "arm64-v8a": "vita3k_libretro_android-arm64-v8a.zip",
-            "x86_64": "vita3k_libretro_android-x86_64.zip",
+            "arm64-v8a": "armsx2_libretro_android-arm64-v8a.zip",
         },
     },
 }
@@ -273,6 +275,7 @@ def fetch_github_release_override_targets(core, override):
                 "dest_paths": [pathlib.Path(f"downloadable_cores/{core}/{abi}/{core}_libretro_android.so.zip")],
                 "is_zip": True,
                 "inner_name": f"lib{core}_libretro_android.so",
+                "release": release,
             }
         )
     return targets
@@ -335,6 +338,23 @@ def extract_release_change_lines(body):
         if len(lines) >= MAX_MANIFEST_CHANGES:
             break
     return lines
+
+
+def build_release_changelog(core, repo, release):
+    body = (release.get("body") or "").replace("\r\n", "\n").strip()
+    url = release.get("html_url") or f"https://github.com/{repo}/releases"
+    changes = [f"{sha[:7]} {subject.strip()}" for sha, subject in re.findall(r"(?m)^- ([0-9a-f]{7,40}) (.+)$", body)]
+    if len(body) > 4000:
+        body = body[:4000].rstrip() + "\n\n...(truncated, see full release notes)"
+    return {
+        "core": core,
+        "repo": repo,
+        "heading": f"{core} ({repo})",
+        "url": url,
+        "changes": [line if len(line) <= 140 else line[:137].rstrip() + "..." for line in changes][:MAX_MANIFEST_CHANGES],
+        "sources": re.findall(r"https://github\.com/[^\s/]+/[^\s/]+/commit/[0-9a-f]{40}", body),
+        "markdown": f"[Release]({url})\n\n{body}",
+    }
 
 
 def fetch_upstream_changelog(core, since_iso, azahar_release=None):
@@ -531,6 +551,8 @@ def build_and_write_manifest(bundled_cores, updated_versions=None, updated_cores
                 entry["changelogUrl"] = fresh_cl["url"]
             if fresh_cl.get("changes"):
                 entry["changes"] = fresh_cl["changes"]
+            if fresh_cl.get("sources"):
+                entry["sources"] = fresh_cl["sources"]
         else:
             prev = existing_cores.get(core)
             if isinstance(prev, dict):
@@ -540,6 +562,8 @@ def build_and_write_manifest(bundled_cores, updated_versions=None, updated_cores
                         entry["changelogUrl"] = prev["changelogUrl"]
                     if isinstance(prev.get("changes"), list) and prev["changes"]:
                         entry["changes"] = prev["changes"][:MAX_MANIFEST_CHANGES]
+                    if prev.get("sources"):
+                        entry["sources"] = prev["sources"]
             if "changelogUrl" not in entry:
                 repo = UPSTREAM_REPOS.get(core)
                 if repo:
@@ -668,7 +692,11 @@ def main():
     updated_cores_ordered = list(dict.fromkeys(u["core"] for u in updated))
     changelogs = []
     for core in updated_cores_ordered:
-        cl = fetch_upstream_changelog(core, core_since_iso.get(core), azahar_release=azahar_release)
+        if core in GITHUB_RELEASE_OVERRIDES:
+            release = next(t["release"] for t in targets if t["core"] == core)
+            cl = build_release_changelog(core, GITHUB_RELEASE_OVERRIDES[core]["repo"], release)
+        else:
+            cl = fetch_upstream_changelog(core, core_since_iso.get(core), azahar_release=azahar_release)
         if cl:
             changelogs.append(cl)
 
