@@ -1140,8 +1140,8 @@
         "0a8ac0c All screen sizes from 64x64 to 1024x1024 (before: only four sizes)",
         "ab9376c Six more phone models: Nokia 3650, 5800, 6600 and N-Gage, Sony Ericsson K800 and K850",
         "0a8ac0c Letters typed on a keyboard now reach the game",
-        "0a8ac0c Games that got stuck or loaded very slowly, for example Assassin's Creed, Prince of Persia and Zuma's Revenge",
-        "0a8ac0c Key presses that got lost in some games, for example Block Breaker 3 Unlimited"
+        "0a8ac0c Fixed games that got stuck, loaded very slowly or lost key presses, for example Assassin's Creed, Zuma's Revenge and Block Breaker 3 Unlimited",
+        "d87611c Better logs, for example why a save state does not load"
       ],
       "sources": [
         "https://github.com/lucinhu/nano_j2me/commit/274cc4896070f1d62b78d7eb7e07e75a4dd4b666",
