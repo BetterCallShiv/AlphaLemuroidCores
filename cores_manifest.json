@@ -1132,7 +1132,21 @@
           "isZip": true
         }
       },
-      "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest"
+      "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest",
+      "changes": [
+        "ab9376c Upscaling: draws games at 2x, 3x or 4x with four texture filters (nearest, smooth, pixel art, FSR)",
+        "ab9376c Text fields open the Android keyboard",
+        "ab9376c Files with several games: choose which one starts",
+        "0a8ac0c All screen sizes from 64x64 to 1024x1024 (before: only four sizes)",
+        "ab9376c Six more phone models: Nokia 3650, 5800, 6600 and N-Gage, Sony Ericsson K800 and K850",
+        "0a8ac0c Letters typed on a keyboard now reach the game",
+        "0a8ac0c Games that got stuck or loaded very slowly, for example Assassin's Creed, Prince of Persia and Zuma's Revenge",
+        "0a8ac0c Key presses that got lost in some games, for example Block Breaker 3 Unlimited"
+      ],
+      "sources": [
+        "https://github.com/lucinhu/nano_j2me/commit/274cc4896070f1d62b78d7eb7e07e75a4dd4b666",
+        "https://github.com/BetterCallShiv/nano_j2me/commit/ab9376cdd3c4c63b616869d939d680df86b55618"
+      ]
     },
     "opera": {
       "kind": "bundled",
