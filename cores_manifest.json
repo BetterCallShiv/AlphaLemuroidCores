@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T17:19:42Z",
+  "generatedAt": "2026-12-23T20:01:36Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -1098,6 +1098,41 @@
         "14aba08 Yeet outdated headers",
         "0c24495 git subrepo clone --force ../mupen64plus-core mupen64plus-core/"
       ]
+    },
+    "nano_j2me": {
+      "kind": "downloadable",
+      "updatedAt": "2026-12-23T20:01:36Z",
+      "abis": {
+        "arm64-v8a": {
+          "sha256": "3d3415d64575af5b2e288ceca3803e047130a9d10497b6fcad4a18cf82ac4580",
+          "soSize": 5583736,
+          "downloadSize": 2534709,
+          "urlPath": "downloadable_cores/nano_j2me/arm64-v8a/nano_j2me_libretro_android.so.zip",
+          "isZip": true
+        },
+        "armeabi-v7a": {
+          "sha256": "413ae10712f4ba9ec6647f93afb0d00d401e39b266059188bcc5a5051f3a9e8e",
+          "soSize": 4609488,
+          "downloadSize": 2481635,
+          "urlPath": "downloadable_cores/nano_j2me/armeabi-v7a/nano_j2me_libretro_android.so.zip",
+          "isZip": true
+        },
+        "x86": {
+          "sha256": "add5a99df8ea123f39fd8505842e7eb44bbaff5d89fd53258c7c57733b5f6c84",
+          "soSize": 5271784,
+          "downloadSize": 2560316,
+          "urlPath": "downloadable_cores/nano_j2me/x86/nano_j2me_libretro_android.so.zip",
+          "isZip": true
+        },
+        "x86_64": {
+          "sha256": "6c9518a47ebda5bef3d55516931089ba11018877fb5b8756abb795baa74947b3",
+          "soSize": 5653568,
+          "downloadSize": 2595982,
+          "urlPath": "downloadable_cores/nano_j2me/x86_64/nano_j2me_libretro_android.so.zip",
+          "isZip": true
+        }
+      },
+      "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest"
     },
     "opera": {
       "kind": "bundled",

@@ -36,6 +36,7 @@ UPSTREAM_REPOS = {
     "dolphin": "libretro/dolphin",
     "vita3k": "WizzardSK/vita3k-libretro",
     "armsx2": "ARMSX2/ARMSX2",
+    "nano_j2me": "lucinhu/nano_j2me",
     "a5200": "libretro/a5200",
     "atari800": "libretro/libretro-atari800",
     "bluemsx": "libretro/blueMSX-libretro",
@@ -72,12 +73,13 @@ UPSTREAM_REPOS = {
     "yabasanshiro": "libretro/yabause",
 }
 
-DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k", "armsx2")
+DOWNLOADABLE_CORES = ("azahar", "swanstation", "dolphin", "vita3k", "armsx2", "nano_j2me")
 
 DOWNLOADABLE_ABIS = {
     "dolphin": ("arm64-v8a", "x86_64"),
     "vita3k": ("arm64-v8a", "x86_64"),
     "armsx2": ("arm64-v8a",),
+    "nano_j2me": ("arm64-v8a", "armeabi-v7a", "x86", "x86_64"),
 }
 
 GITHUB_RELEASE_OVERRIDES = {
@@ -86,6 +88,16 @@ GITHUB_RELEASE_OVERRIDES = {
         "tag": "android-latest",
         "assets": {
             "arm64-v8a": "armsx2_libretro_android-arm64-v8a.zip",
+        },
+    },
+    "nano_j2me": {
+        "repo": "BetterCallShiv/nano_j2me",
+        "tag": "android-latest",
+        "assets": {
+            "arm64-v8a": "nano_j2me_libretro_android-arm64-v8a.zip",
+            "armeabi-v7a": "nano_j2me_libretro_android-armeabi-v7a.zip",
+            "x86": "nano_j2me_libretro_android-x86.zip",
+            "x86_64": "nano_j2me_libretro_android-x86_64.zip",
         },
     },
 }
