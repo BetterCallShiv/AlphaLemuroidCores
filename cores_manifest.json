@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T20:59:01Z",
+  "generatedAt": "2026-12-24T09:15:32Z",
   "cores": {
     "a5200": {
       "kind": "bundled",
@@ -1101,51 +1101,51 @@
     },
     "nano_j2me": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-23T20:59:01Z",
+      "updatedAt": "2026-12-24T09:15:32Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "d39bf06f77ca2e6b0964dff75c587a218d36e0bd79df80bb48678a187d8a904d",
-          "soSize": 5584936,
-          "downloadSize": 2535459,
+          "sha256": "f2846f91ce82153f4c7f47c13e7f5fa764f1f2223d3f04780b9b97e0b17552d9",
+          "soSize": 5631728,
+          "downloadSize": 2559432,
           "urlPath": "downloadable_cores/nano_j2me/arm64-v8a/nano_j2me_libretro_android.so.zip",
           "isZip": true
         },
         "armeabi-v7a": {
-          "sha256": "9b083bc60b059ebee0628e3d5feab4903fbe4cd68e79adc0afb847558f247e7f",
-          "soSize": 4610528,
-          "downloadSize": 2482341,
+          "sha256": "2a36a0e3f10c9bf23b1442fe9d58d7e63bfb4b5ea1e4bc801eda6aa2e91f5a20",
+          "soSize": 4644788,
+          "downloadSize": 2505284,
           "urlPath": "downloadable_cores/nano_j2me/armeabi-v7a/nano_j2me_libretro_android.so.zip",
           "isZip": true
         },
         "x86": {
-          "sha256": "320c8c57d7c89192490f9c271487958e8c1f748a39d7008d340b3803eeee1b36",
-          "soSize": 5272936,
-          "downloadSize": 2561134,
+          "sha256": "da39d303126a54f869e140776a340b0b3d1c3181a7bbcece6cf189b5fb629481",
+          "soSize": 5323088,
+          "downloadSize": 2585519,
           "urlPath": "downloadable_cores/nano_j2me/x86/nano_j2me_libretro_android.so.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "af69fd0ca38a7d1fdd253a5cb59a1c1fcdc6dc8e1c4a595951f16663c640a0ec",
-          "soSize": 5654688,
-          "downloadSize": 2596552,
+          "sha256": "c38e415a0b5a232a9ab306a91ee69d0e46b2f6267429f3829862a8a3c5d59014",
+          "soSize": 5705968,
+          "downloadSize": 2622651,
           "urlPath": "downloadable_cores/nano_j2me/x86_64/nano_j2me_libretro_android.so.zip",
           "isZip": true
         }
       },
       "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest",
       "changes": [
+        "c7e1172 3D: roads, cars and textures that were missing, black or white, for example in Asphalt 3, NFS ProStreet and Hummer Jump and Race",
+        "c7e1172 3D: camera, animations, shots and see-through parts work as they should, for example in Midnight Pool 3D and Ops Sniper 3D",
+        "c7e1172 3D: all texture modes and surfaces with two textures, for example the grass in Golf Tour",
+        "c7e1172 Fixed games that stopped or hung while loading, for example Alexia the Great, Micro Counter Strike and 3D Fast and Furious",
         "ab9376c Upscaling: draws games at 2x, 3x or 4x with four texture filters (nearest, smooth, pixel art, FSR)",
-        "ab9376c Text fields open the Android keyboard",
-        "ab9376c Files with several games: choose which one starts",
-        "0a8ac0c All screen sizes from 64x64 to 1024x1024 (before: only four sizes)",
-        "ab9376c Six more phone models: Nokia 3650, 5800, 6600 and N-Gage, Sony Ericsson K800 and K850",
-        "0a8ac0c Letters typed on a keyboard now reach the game",
-        "0a8ac0c Fixed games that got stuck, loaded very slowly or lost key presses, for example Assassin's Creed, Zuma's Revenge and Block Breaker 3 Unlimited",
-        "d87611c Better logs, for example why a save state does not load"
+        "ab9376c Text fields open the Android keyboard, files with several games ask which one starts",
+        "0a8ac0c All screen sizes from 64x64 to 1024x1024 and six more phone models",
+        "0a8ac0c Fixed games that got stuck, loaded very slowly or lost key presses, for example Assassin's Creed and Zuma's Revenge"
       ],
       "sources": [
         "https://github.com/lucinhu/nano_j2me/commit/274cc4896070f1d62b78d7eb7e07e75a4dd4b666",
-        "https://github.com/BetterCallShiv/nano_j2me/commit/d87611c66e3049589ae23c0167c2236c1bdd52df"
+        "https://github.com/BetterCallShiv/nano_j2me/commit/c7e11724a151f477c8cee1cfd7ac62abd749ddfd"
       ]
     },
     "opera": {
