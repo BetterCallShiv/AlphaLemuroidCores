@@ -5,32 +5,14 @@ on:
     - cron: "0 4 * * 0"
   workflow_dispatch:
     inputs:
-      scope:
-        description: Core group to check and update
-        required: true
-        default: all
-        type: choice
-        options:
-          - all
-          - downloadable
-          - bundled
       cores:
         description: Optional comma-separated core names (e.g. azahar,swanstation,dolphin,vita3k,armsx2,nano_j2me,ppsspp)
         required: false
         default: ""
         type: string
-      mode:
-        description: How to apply updates when changes are found
-        required: true
-        default: pr
-        type: choice
-        options:
-          - pr
-          - direct
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: update-cores
@@ -50,51 +32,77 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch, validate cores and build changelogs
+      - name: Prepare release tag and output folder
+        id: release_meta
+        run: |
+          TAG="cores-$(date -u +%Y%m%d-%H%M)"
+          OUT_DIR="/tmp/core-release-$TAG"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
+            echo "Release tag $TAG already exists" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "out_dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch, validate cores and build release assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_SCOPE: ${{ inputs.scope || 'all' }}
           INPUT_CORES: ${{ inputs.cores || '' }}
+          RELEASE_TAG: ${{ steps.release_meta.outputs.tag }}
+          OUT_DIR: ${{ steps.release_meta.outputs.out_dir }}
         run: |
           python3 -u scripts/update_downloadable_cores.py \
-            --scope "$INPUT_SCOPE" \
             --cores "$INPUT_CORES" \
+            --tag "$RELEASE_TAG" \
+            --output-dir "$OUT_DIR" \
             --summary-file /tmp/core_updates.md
-          cat /tmp/core_updates.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f /tmp/core_updates.md ]; then
+            cat /tmp/core_updates.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - name: Check for changed core files
+      - name: Check if a new release was built
         id: diff
+        env:
+          OUT_DIR: ${{ steps.release_meta.outputs.out_dir }}
         run: |
-          if [ -n "$(git status --porcelain downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json)" ]; then
+          if [ -f "$OUT_DIR/cores_manifest.json" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit and push directly to main
-        if: steps.diff.outputs.changed == 'true' && inputs.mode == 'direct'
+      - name: Commit manifest copy to main
+        id: commit_manifest
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          RELEASE_TAG: ${{ steps.release_meta.outputs.tag }}
+          OUT_DIR: ${{ steps.release_meta.outputs.out_dir }}
         run: |
+          cp "$OUT_DIR/cores_manifest.json" cores_manifest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json
-          git commit -m "Update libretro cores"
+          git add cores_manifest.json
+          git commit -m "Update core manifest for $RELEASE_TAG"
           git push origin HEAD:main
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Open or update Pull Request
-        if: steps.diff.outputs.changed == 'true' && inputs.mode != 'direct'
+      - name: Create pre-release and replace older pre-releases
+        if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release_meta.outputs.tag }}
+          OUT_DIR: ${{ steps.release_meta.outputs.out_dir }}
+          COMMIT_SHA: ${{ steps.commit_manifest.outputs.commit_sha }}
         run: |
-          BRANCH="bot/update-cores"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git add downloadable_cores bundled-cores lemuroid_core_* cores_manifest.json
-          git commit -m "Update libretro cores"
-          git push --force origin "$BRANCH"
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
-          if [ -n "$EXISTING_PR" ]; then
-            gh pr edit "$EXISTING_PR" --title "Update libretro cores" --body-file /tmp/core_updates.md
-          else
-            gh pr create --base main --head "$BRANCH" --title "Update libretro cores" --body-file /tmp/core_updates.md
-          fi
+          gh release create "$RELEASE_TAG" "$OUT_DIR"/*.zip "$OUT_DIR/cores_manifest.json" \
+            --target "$COMMIT_SHA" \
+            --title "$RELEASE_TAG" \
+            --notes-file /tmp/core_updates.md \
+            --prerelease
+          OLD_PRES=$(gh release list --limit 100 --json tagName,isPrerelease,isDraft,isLatest \
+            --jq ".[] | select(.isPrerelease == true and .isDraft == false and .isLatest == false and (.tagName | startswith(\"cores-\")) and .tagName != \"$RELEASE_TAG\") | .tagName")
+          while IFS= read -r OLD_TAG; do
+            if [ -n "$OLD_TAG" ]; then
+              gh release delete "$OLD_TAG" --yes
+            fi
+          done <<< "$OLD_PRES"

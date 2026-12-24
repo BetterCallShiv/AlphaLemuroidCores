@@ -1,38 +1,39 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T09:15:32Z",
+  "generatedAt": "2026-12-24T10:18:48Z",
+  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261224-1015/",
   "cores": {
     "a5200": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-08T01:13:55Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "479db6525a62eb5319e70b877f7a6e3a8762cdf3bf415a549f6ef9cb2a133d89",
           "soSize": 251560,
-          "downloadSize": 251560,
-          "urlPath": "lemuroid_core_a5200/src/main/jniLibs/arm64-v8a/liba5200_libretro_android.so",
-          "isZip": false
+          "downloadSize": 97104,
+          "urlPath": "a5200_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "7dc8951ca13167b823a6382d334b2cd55f1f106493bfcba72866051d30759b5b",
           "soSize": 153484,
-          "downloadSize": 153484,
-          "urlPath": "lemuroid_core_a5200/src/main/jniLibs/armeabi-v7a/liba5200_libretro_android.so",
-          "isZip": false
+          "downloadSize": 74116,
+          "urlPath": "a5200_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "183539881265af495ab1de398c2f0c07a99069a080e0900d071a5a07fbd752f7",
           "soSize": 230788,
-          "downloadSize": 230788,
-          "urlPath": "lemuroid_core_a5200/src/main/jniLibs/x86/liba5200_libretro_android.so",
-          "isZip": false
+          "downloadSize": 95701,
+          "urlPath": "a5200_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "bcba6eb8c12dc1bf6ef1a44c8b38066cec29c86935c832c5f2ef29fbc2388234",
           "soSize": 257376,
-          "downloadSize": 257376,
-          "urlPath": "lemuroid_core_a5200/src/main/jniLibs/x86_64/liba5200_libretro_android.so",
-          "isZip": false
+          "downloadSize": 97927,
+          "urlPath": "a5200_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/a5200/commits",
@@ -55,7 +56,7 @@
           "sha256": "1551dc81f86c3cb51f84cb878027c3dbcb1cabf3e55680232430a1d8460db660",
           "soSize": 32044152,
           "downloadSize": 11767249,
-          "urlPath": "downloadable_cores/armsx2/arm64-v8a/armsx2_libretro_android.so.zip",
+          "urlPath": "armsx2_libretro_android-arm64-v8a.zip",
           "isZip": true
         }
       },
@@ -76,36 +77,36 @@
       ]
     },
     "atari800": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T10:45:00Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "a5d4127794a452a655130dadc418b0f8cbc291b9fc61893a31391364f049f689",
           "soSize": 841096,
-          "downloadSize": 841096,
-          "urlPath": "lemuroid_core_atari800/src/main/jniLibs/arm64-v8a/libatari800_libretro_android.so",
-          "isZip": false
+          "downloadSize": 302158,
+          "urlPath": "atari800_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "4528bd036cdef9cee94409448df09fe6780d32ccfa2da11e41e1b6ce22960f7a",
           "soSize": 540000,
-          "downloadSize": 540000,
-          "urlPath": "lemuroid_core_atari800/src/main/jniLibs/armeabi-v7a/libatari800_libretro_android.so",
-          "isZip": false
+          "downloadSize": 237826,
+          "urlPath": "atari800_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "bf071f624a9f0a229d850eae146140dd11e7123173e80bc09a03a00522c869a9",
           "soSize": 746456,
-          "downloadSize": 746456,
-          "urlPath": "lemuroid_core_atari800/src/main/jniLibs/x86/libatari800_libretro_android.so",
-          "isZip": false
+          "downloadSize": 291009,
+          "urlPath": "atari800_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "56f7559c7f4dcf325a7e1fb9335661dadd473ad4c744f888edd9b956c4091f9e",
           "soSize": 843568,
-          "downloadSize": 843568,
-          "urlPath": "lemuroid_core_atari800/src/main/jniLibs/x86_64/libatari800_libretro_android.so",
-          "isZip": false
+          "downloadSize": 305992,
+          "urlPath": "atari800_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/libretro-atari800/commits",
@@ -128,7 +129,7 @@
           "sha256": "ead9294be3b6e59d07c4aaf1403f2bc62435c719b6d129dc58c79e42ac5f8784",
           "soSize": 39072408,
           "downloadSize": 11983115,
-          "urlPath": "downloadable_cores/azahar/arm64-v8a/azahar_libretro_android.so.zip",
+          "urlPath": "azahar_libretro_android-arm64-v8a.zip",
           "isZip": true
         }
       },
@@ -145,36 +146,36 @@
       ]
     },
     "bluemsx": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T12:24:32Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "f987fb756b9176eb2a80da32ff4ab6ce02fbe1012c85ba649d09df551bed674e",
           "soSize": 1743456,
-          "downloadSize": 1743456,
-          "urlPath": "lemuroid_core_bluemsx/src/main/jniLibs/arm64-v8a/libbluemsx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 740280,
+          "urlPath": "bluemsx_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "971e6ae4eb1336d37b1446c8b0da91d46cc82cd1635e70c18033082aecd3a46c",
           "soSize": 1135604,
-          "downloadSize": 1135604,
-          "urlPath": "lemuroid_core_bluemsx/src/main/jniLibs/armeabi-v7a/libbluemsx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 617520,
+          "urlPath": "bluemsx_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "a93036457aec0c8007e5106d113337f043e564f9b00bd489377fa18add177dc0",
           "soSize": 1733740,
-          "downloadSize": 1733740,
-          "urlPath": "lemuroid_core_bluemsx/src/main/jniLibs/x86/libbluemsx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 753642,
+          "urlPath": "bluemsx_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "2009e237b1cbf11ce525627384be193ac71d8441fd2407efc19d7955d21ac055",
           "soSize": 1750352,
-          "downloadSize": 1750352,
-          "urlPath": "lemuroid_core_bluemsx/src/main/jniLibs/x86_64/libbluemsx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 752544,
+          "urlPath": "bluemsx_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/blueMSX-libretro/commits",
@@ -190,22 +191,22 @@
       ]
     },
     "citra": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "635cb681b6b244c52c7d474f5490640ec99d570259ade6691e23ebca082e382e",
           "soSize": 31502656,
-          "downloadSize": 31502656,
-          "urlPath": "lemuroid_core_citra/src/main/jniLibs/arm64-v8a/libcitra_libretro_android.so",
-          "isZip": false
+          "downloadSize": 9729949,
+          "urlPath": "citra_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "aab070d7d6d99f86e9070f03630d5a638d897728353776b91e42047e8c0bb3ce",
           "soSize": 35471288,
-          "downloadSize": 35471288,
-          "urlPath": "lemuroid_core_citra/src/main/jniLibs/x86_64/libcitra_libretro_android.so",
-          "isZip": false
+          "downloadSize": 10606207,
+          "urlPath": "citra_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/citra/commits",
@@ -221,36 +222,36 @@
       ]
     },
     "desmume": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "d4c4147f6cec697011815b456ed458f34aa0b711864f1c533234cb42230612e2",
           "soSize": 3363168,
-          "downloadSize": 3363168,
-          "urlPath": "lemuroid_core_desmume/src/main/jniLibs/arm64-v8a/libdesmume_libretro_android.so",
-          "isZip": false
+          "downloadSize": 847678,
+          "urlPath": "desmume_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "03be6045466519436596a76bd8dfb0390cec4675f980cf26dba19662c353bbf4",
           "soSize": 2003384,
-          "downloadSize": 2003384,
-          "urlPath": "lemuroid_core_desmume/src/main/jniLibs/armeabi-v7a/libdesmume_libretro_android.so",
-          "isZip": false
+          "downloadSize": 739365,
+          "urlPath": "desmume_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "0738d464ccf76b58adab39c965b8c484c6d00f42d5aaeaa89f1c2e44b9ef52c1",
           "soSize": 4590096,
-          "downloadSize": 4590096,
-          "urlPath": "lemuroid_core_desmume/src/main/jniLibs/x86/libdesmume_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1355043,
+          "urlPath": "desmume_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "6631888ca70026cebe0235ce189ebede8f1b0d3ec97dc582fd16de6ef581129b",
           "soSize": 3787904,
-          "downloadSize": 3787904,
-          "urlPath": "lemuroid_core_desmume/src/main/jniLibs/x86_64/libdesmume_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1092999,
+          "urlPath": "desmume_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/TASEmulators/desmume/commits",
@@ -273,14 +274,14 @@
           "sha256": "4068b29c2e3d9147a07676786fb99982ff36ee4efc922d8ffcb2945384f0fe44",
           "soSize": 15012976,
           "downloadSize": 6143334,
-          "urlPath": "downloadable_cores/dolphin/arm64-v8a/dolphin_libretro_android.so.zip",
+          "urlPath": "dolphin_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "x86_64": {
           "sha256": "1e18bde787c34671cb3119fd8866f7c361c00115d1f85a9aa5cc711d7a1d8489",
           "soSize": 17511024,
           "downloadSize": 6645820,
-          "urlPath": "downloadable_cores/dolphin/x86_64/dolphin_libretro_android.so.zip",
+          "urlPath": "dolphin_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
@@ -297,36 +298,36 @@
       ]
     },
     "dosbox_pure": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "0f34ce6152fce1dc6cf90492a1f20da7371f59d0a51c652e92d9d47d2f297aaf",
           "soSize": 3660984,
-          "downloadSize": 3660984,
-          "urlPath": "lemuroid_core_dosbox_pure/src/main/jniLibs/arm64-v8a/libdosbox_pure_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1564987,
+          "urlPath": "dosbox_pure_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "434be3fe61fbe82847d3186ae2f7c83d2ef5dbcdd75ba2ff91a3463eafc84daf",
           "soSize": 3142472,
-          "downloadSize": 3142472,
-          "urlPath": "lemuroid_core_dosbox_pure/src/main/jniLibs/armeabi-v7a/libdosbox_pure_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1531139,
+          "urlPath": "dosbox_pure_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "2e96575bd5fa64c465b47f67c9de0d207a1fd33c2aa655d66912cfb0cee7375c",
           "soSize": 3587332,
-          "downloadSize": 3587332,
-          "urlPath": "lemuroid_core_dosbox_pure/src/main/jniLibs/x86/libdosbox_pure_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1577427,
+          "urlPath": "dosbox_pure_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "ddde380fa943cda2aaac81d3129d40e9f3a9f89d07a2141d0cad41edac72ebeb",
           "soSize": 3794448,
-          "downloadSize": 3794448,
-          "urlPath": "lemuroid_core_dosbox_pure/src/main/jniLibs/x86_64/libdosbox_pure_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1637179,
+          "urlPath": "dosbox_pure_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/schellingb/dosbox-pure/commits",
@@ -335,36 +336,36 @@
       ]
     },
     "fbneo": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "c9a27b4f50fc12e1ccde3c7ffa45b3b244e7b0f8c71becaa02e4eb7f8b1e18ed",
           "soSize": 81137752,
-          "downloadSize": 81137752,
-          "urlPath": "lemuroid_core_fbneo/src/main/jniLibs/arm64-v8a/libfbneo_libretro_android.so",
-          "isZip": false
+          "downloadSize": 18777600,
+          "urlPath": "fbneo_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "d09ad72dc66b5f65a820122c0885d22276236688302804efe6363a2b5e8a2ede",
           "soSize": 57720124,
-          "downloadSize": 57720124,
-          "urlPath": "lemuroid_core_fbneo/src/main/jniLibs/armeabi-v7a/libfbneo_libretro_android.so",
-          "isZip": false
+          "downloadSize": 17358661,
+          "urlPath": "fbneo_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "33c62484d2fc91d410c4aa71272c6219d923c8dc73939a80afab9dbf424959c4",
           "soSize": 60767780,
-          "downloadSize": 60767780,
-          "urlPath": "lemuroid_core_fbneo/src/main/jniLibs/x86/libfbneo_libretro_android.so",
-          "isZip": false
+          "downloadSize": 17113056,
+          "urlPath": "fbneo_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "58fa8fefeb9baa7a404d1be88f36763b04ec62fa804f7efd438b8181dfb014aa",
           "soSize": 79989128,
-          "downloadSize": 79989128,
-          "urlPath": "lemuroid_core_fbneo/src/main/jniLibs/x86_64/libfbneo_libretro_android.so",
-          "isZip": false
+          "downloadSize": 19828125,
+          "urlPath": "fbneo_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/FBNeo/commits",
@@ -380,36 +381,36 @@
       ]
     },
     "fceumm": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "dd8d04bbd203abde4559d53e878c9937a8a9d862eb95dd0d67d9719dca509666",
           "soSize": 2894928,
-          "downloadSize": 2894928,
-          "urlPath": "lemuroid_core_fceumm/src/main/jniLibs/arm64-v8a/libfceumm_libretro_android.so",
-          "isZip": false
+          "downloadSize": 454913,
+          "urlPath": "fceumm_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "7f0f3c8f5b0f3f2b6ba6721b768d29c0abc758b6c295ac269a88862a371add37",
           "soSize": 1542236,
-          "downloadSize": 1542236,
-          "urlPath": "lemuroid_core_fceumm/src/main/jniLibs/armeabi-v7a/libfceumm_libretro_android.so",
-          "isZip": false
+          "downloadSize": 354949,
+          "urlPath": "fceumm_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "f42508a75c9063acfcb4ee1a6be8e0eb19c0f28dc56463e0ab7451a1dae23f11",
           "soSize": 2012096,
-          "downloadSize": 2012096,
-          "urlPath": "lemuroid_core_fceumm/src/main/jniLibs/x86/libfceumm_libretro_android.so",
-          "isZip": false
+          "downloadSize": 459149,
+          "urlPath": "fceumm_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "9791d77d1674db2736342165c8035005cf1b7dbd41ae734e5f293d602137ef0d",
           "soSize": 2888768,
-          "downloadSize": 2888768,
-          "urlPath": "lemuroid_core_fceumm/src/main/jniLibs/x86_64/libfceumm_libretro_android.so",
-          "isZip": false
+          "downloadSize": 475534,
+          "urlPath": "fceumm_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/libretro-fceumm/commits",
@@ -425,36 +426,36 @@
       ]
     },
     "flycast": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "1427be330c347dd35eb8130da11c96a3b0b81bb8e57bdccfd5380913b19747f6",
           "soSize": 17208920,
-          "downloadSize": 17208920,
-          "urlPath": "lemuroid_core_flycast/src/main/jniLibs/arm64-v8a/libflycast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 4913685,
+          "urlPath": "flycast_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "4d455a0a5bf31eb1fc0bf6d495116b0f2d44637660fe42d8163b9aec8b97e8d9",
           "soSize": 13085520,
-          "downloadSize": 13085520,
-          "urlPath": "lemuroid_core_flycast/src/main/jniLibs/armeabi-v7a/libflycast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 4949137,
+          "urlPath": "flycast_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "0be2057a5039d5d41771844b4882faf428434ebfe97ff54f4c9952aefa5b6c7a",
           "soSize": 13862708,
-          "downloadSize": 13862708,
-          "urlPath": "lemuroid_core_flycast/src/main/jniLibs/x86/libflycast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 4998052,
+          "urlPath": "flycast_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "54a1e8a8901de1e586181987389a0c11233b1f583173aaf2a0b829d8fbe81fc9",
           "soSize": 17588704,
-          "downloadSize": 17588704,
-          "urlPath": "lemuroid_core_flycast/src/main/jniLibs/x86_64/libflycast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 5070161,
+          "urlPath": "flycast_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/flyinghead/flycast/commits",
@@ -470,36 +471,36 @@
       ]
     },
     "gambatte": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "ffb23d35691e11df111ae1110320fb7086342bab66a9585e367755d6f5409c3c",
           "soSize": 3372360,
-          "downloadSize": 3372360,
-          "urlPath": "lemuroid_core_gambatte/src/main/jniLibs/arm64-v8a/libgambatte_libretro_android.so",
-          "isZip": false
+          "downloadSize": 444803,
+          "urlPath": "gambatte_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "a903fa1c083b385618c496816a0865549b05528e73ffd1007ab31ade61b781d6",
           "soSize": 1753256,
-          "downloadSize": 1753256,
-          "urlPath": "lemuroid_core_gambatte/src/main/jniLibs/armeabi-v7a/libgambatte_libretro_android.so",
-          "isZip": false
+          "downloadSize": 377225,
+          "urlPath": "gambatte_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "06ebe1ce01030b5a08d0c72d4ae47aa490c8fb58977e07962f7bbc610f34c000",
           "soSize": 1982700,
-          "downloadSize": 1982700,
-          "urlPath": "lemuroid_core_gambatte/src/main/jniLibs/x86/libgambatte_libretro_android.so",
-          "isZip": false
+          "downloadSize": 439522,
+          "urlPath": "gambatte_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "f0cc635e716ea9c49389fbf840e0b51606dea4bacb6b952d328cfe36611654d4",
           "soSize": 3392824,
-          "downloadSize": 3392824,
-          "urlPath": "lemuroid_core_gambatte/src/main/jniLibs/x86_64/libgambatte_libretro_android.so",
-          "isZip": false
+          "downloadSize": 446116,
+          "urlPath": "gambatte_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/gambatte-libretro/commits",
@@ -515,36 +516,36 @@
       ]
     },
     "gearcoleco": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "2e415f0b36964c60d84466d4cef728107e0ecddfd1ed4cc7eb5cf4697ba3e8df",
           "soSize": 957088,
-          "downloadSize": 957088,
-          "urlPath": "lemuroid_core_gearcoleco/src/main/jniLibs/arm64-v8a/libgearcoleco_libretro_android.so",
-          "isZip": false
+          "downloadSize": 311984,
+          "urlPath": "gearcoleco_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "ac02df180cf645cff10ccc3e414b92e2e764744507ba087d10d60b57a81e1b5a",
           "soSize": 630316,
-          "downloadSize": 630316,
-          "urlPath": "lemuroid_core_gearcoleco/src/main/jniLibs/armeabi-v7a/libgearcoleco_libretro_android.so",
-          "isZip": false
+          "downloadSize": 261061,
+          "urlPath": "gearcoleco_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "a537900571dbef2694f72cbf8a02e39bc59417515f8733f4db5e7690ee525b50",
           "soSize": 947760,
-          "downloadSize": 947760,
-          "urlPath": "lemuroid_core_gearcoleco/src/main/jniLibs/x86/libgearcoleco_libretro_android.so",
-          "isZip": false
+          "downloadSize": 327551,
+          "urlPath": "gearcoleco_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "0b8010e2daf7cb12c3766bfe1e5cd4dce287ba05dd4cae195f5d74457458c4f6",
           "soSize": 987536,
-          "downloadSize": 987536,
-          "urlPath": "lemuroid_core_gearcoleco/src/main/jniLibs/x86_64/libgearcoleco_libretro_android.so",
-          "isZip": false
+          "downloadSize": 323091,
+          "urlPath": "gearcoleco_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/drhelius/Gearcoleco/commits",
@@ -560,36 +561,36 @@
       ]
     },
     "gearsystem": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "6883fe67bf0ca0c237b3135793086baa385e25d31636dd5122ce49c41961dc19",
           "soSize": 889280,
-          "downloadSize": 889280,
-          "urlPath": "lemuroid_core_gearsystem/src/main/jniLibs/arm64-v8a/libgearsystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 296503,
+          "urlPath": "gearsystem_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "d52a64ba1e6f1459faf2c19965867a0e927979881102963779f0fe8e804b8dac",
           "soSize": 540996,
-          "downloadSize": 540996,
-          "urlPath": "lemuroid_core_gearsystem/src/main/jniLibs/armeabi-v7a/libgearsystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 248813,
+          "urlPath": "gearsystem_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "fc42f3a436e1458a39e0967c1633f3eaf95731f486928dac764adb73271f6f6c",
           "soSize": 843604,
-          "downloadSize": 843604,
-          "urlPath": "lemuroid_core_gearsystem/src/main/jniLibs/x86/libgearsystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 314923,
+          "urlPath": "gearsystem_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "47ce8c9e88e2763d74e32c5b044577930b2b3986dd4b90114aa111b56a123e03",
           "soSize": 901272,
-          "downloadSize": 901272,
-          "urlPath": "lemuroid_core_gearsystem/src/main/jniLibs/x86_64/libgearsystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 305617,
+          "urlPath": "gearsystem_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/drhelius/Gearsystem/commits",
@@ -605,36 +606,36 @@
       ]
     },
     "genesis_plus_gx": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "20723c106d23177dc38f69b1415021ed7acec0ac54927dca3cbb0e20937692e1",
           "soSize": 11071592,
-          "downloadSize": 11071592,
-          "urlPath": "lemuroid_core_genesis_plus_gx/src/main/jniLibs/arm64-v8a/libgenesis_plus_gx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1133999,
+          "urlPath": "genesis_plus_gx_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "9c26ef5a81681aa24234c430af647129b79b6930bbaf3380e83240740feac7b1",
           "soSize": 6099380,
-          "downloadSize": 6099380,
-          "urlPath": "lemuroid_core_genesis_plus_gx/src/main/jniLibs/armeabi-v7a/libgenesis_plus_gx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1078057,
+          "urlPath": "genesis_plus_gx_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "d6e310a65555e0d53deb9609a91d59cd2d2e8d3edc8e3e79de33dcb74d400142",
           "soSize": 6291072,
-          "downloadSize": 6291072,
-          "urlPath": "lemuroid_core_genesis_plus_gx/src/main/jniLibs/x86/libgenesis_plus_gx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1056138,
+          "urlPath": "genesis_plus_gx_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "f943eeb7226233fd5825a2a9d22f7765ecc0217e4bddefefae25d0fe0c4a60e6",
           "soSize": 11251472,
-          "downloadSize": 11251472,
-          "urlPath": "lemuroid_core_genesis_plus_gx/src/main/jniLibs/x86_64/libgenesis_plus_gx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1167013,
+          "urlPath": "genesis_plus_gx_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/Genesis-Plus-GX/commits",
@@ -650,36 +651,36 @@
       ]
     },
     "handy": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "7b61e69b97499b04f0c8a06dff4352282e2cd2075050897f21044e00ce863af3",
           "soSize": 739976,
-          "downloadSize": 739976,
-          "urlPath": "lemuroid_core_handy/src/main/jniLibs/arm64-v8a/libhandy_libretro_android.so",
-          "isZip": false
+          "downloadSize": 140960,
+          "urlPath": "handy_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "b6e6c34c30484c1e351ec843560a3b0dcbf68a98cb993549d1925fb87b1210d1",
           "soSize": 410720,
-          "downloadSize": 410720,
-          "urlPath": "lemuroid_core_handy/src/main/jniLibs/armeabi-v7a/libhandy_libretro_android.so",
-          "isZip": false
+          "downloadSize": 113739,
+          "urlPath": "handy_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "f6dd08cfccf4c6b396cfe602a140604b1baa1bcc5d6f2c9ddbd6f527ebcae8a9",
           "soSize": 521376,
-          "downloadSize": 521376,
-          "urlPath": "lemuroid_core_handy/src/main/jniLibs/x86/libhandy_libretro_android.so",
-          "isZip": false
+          "downloadSize": 141170,
+          "urlPath": "handy_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "fe735fce6e529a377d2016de50e183d57b79b11d8685a32019bf049773c2b8be",
           "soSize": 747864,
-          "downloadSize": 747864,
-          "urlPath": "lemuroid_core_handy/src/main/jniLibs/x86_64/libhandy_libretro_android.so",
-          "isZip": false
+          "downloadSize": 142879,
+          "urlPath": "handy_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/libretro-handy/commits",
@@ -695,36 +696,36 @@
       ]
     },
     "mame2003_plus": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "de599d24bfd29f28b8a9b934cb9f2c58e81894369721edeefcb6a4d2c4d97878",
           "soSize": 44566896,
-          "downloadSize": 44566896,
-          "urlPath": "lemuroid_core_mame2003_plus/src/main/jniLibs/arm64-v8a/libmame2003_plus_libretro_android.so",
-          "isZip": false
+          "downloadSize": 10669203,
+          "urlPath": "mame2003_plus_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "bf83626f58ae4c77f73aa49a52222acc91432a5eae1b862718f34f30960d274c",
           "soSize": 28021012,
-          "downloadSize": 28021012,
-          "urlPath": "lemuroid_core_mame2003_plus/src/main/jniLibs/armeabi-v7a/libmame2003_plus_libretro_android.so",
-          "isZip": false
+          "downloadSize": 8606154,
+          "urlPath": "mame2003_plus_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "71675a0c873197dc487b98e4c48b24e3db7b7440d95824238ea3922519d009e8",
           "soSize": 36583428,
-          "downloadSize": 36583428,
-          "urlPath": "lemuroid_core_mame2003_plus/src/main/jniLibs/x86/libmame2003_plus_libretro_android.so",
-          "isZip": false
+          "downloadSize": 9993127,
+          "urlPath": "mame2003_plus_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "88d5d6bc0a79d74b2d0d78a0db15ab238cb91b3f24221b1205a3fa76bde7dc3b",
           "soSize": 45089872,
-          "downloadSize": 45089872,
-          "urlPath": "lemuroid_core_mame2003_plus/src/main/jniLibs/x86_64/libmame2003_plus_libretro_android.so",
-          "isZip": false
+          "downloadSize": 10931897,
+          "urlPath": "mame2003_plus_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/mame2003-plus-libretro/commits",
@@ -740,36 +741,36 @@
       ]
     },
     "mednafen_ngp": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "f00e0c5b4915d1d3c0e671aeacfc400dfc4cae018968b50de7212e379421aa47",
           "soSize": 516568,
-          "downloadSize": 516568,
-          "urlPath": "lemuroid_core_mednafen_ngp/src/main/jniLibs/arm64-v8a/libmednafen_ngp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 152460,
+          "urlPath": "mednafen_ngp_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "5c94edba61e19bfe0f1419ebbb1bb93bc86ca4eababbb008fbab16cd4408fc7f",
           "soSize": 303560,
-          "downloadSize": 303560,
-          "urlPath": "lemuroid_core_mednafen_ngp/src/main/jniLibs/armeabi-v7a/libmednafen_ngp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 124874,
+          "urlPath": "mednafen_ngp_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "c4f466ab18c28b1af2cc61561e7e83cf1d022a7180ffb7077c5b1f2a43489bdf",
           "soSize": 437024,
-          "downloadSize": 437024,
-          "urlPath": "lemuroid_core_mednafen_ngp/src/main/jniLibs/x86/libmednafen_ngp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 152888,
+          "urlPath": "mednafen_ngp_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "c5eff9e6fa4b592fb60a31623602378727769c63450201f6b7eb8d75a89c382f",
           "soSize": 507192,
-          "downloadSize": 507192,
-          "urlPath": "lemuroid_core_mednafen_ngp/src/main/jniLibs/x86_64/libmednafen_ngp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 157667,
+          "urlPath": "mednafen_ngp_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/beetle-ngp-libretro/commits",
@@ -785,36 +786,36 @@
       ]
     },
     "mednafen_pce_fast": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "1e6c2bd185203b652eca55f4b34178ab97f43213532d810efaae2155f37be52b",
           "soSize": 3214440,
-          "downloadSize": 3214440,
-          "urlPath": "lemuroid_core_mednafen_pce_fast/src/main/jniLibs/arm64-v8a/libmednafen_pce_fast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 374094,
+          "urlPath": "mednafen_pce_fast_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "0be11e5aea3e1c650fb54919e947948022a5b3fa040a1ddbf10c7c4e284f62f4",
           "soSize": 1678920,
-          "downloadSize": 1678920,
-          "urlPath": "lemuroid_core_mednafen_pce_fast/src/main/jniLibs/armeabi-v7a/libmednafen_pce_fast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 301204,
+          "urlPath": "mednafen_pce_fast_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "f5ef791a4be7611ecdc19d39178517b32d9bcdbf5de437e7db7f39a144cc3701",
           "soSize": 1884604,
-          "downloadSize": 1884604,
-          "urlPath": "lemuroid_core_mednafen_pce_fast/src/main/jniLibs/x86/libmednafen_pce_fast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 371312,
+          "urlPath": "mednafen_pce_fast_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "8185e5470fa344a3273d92afe05761acec8b3623b0c5ba79b2aa245f2fe4339b",
           "soSize": 3310928,
-          "downloadSize": 3310928,
-          "urlPath": "lemuroid_core_mednafen_pce_fast/src/main/jniLibs/x86_64/libmednafen_pce_fast_libretro_android.so",
-          "isZip": false
+          "downloadSize": 408019,
+          "urlPath": "mednafen_pce_fast_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/beetle-pce-fast-libretro/commits",
@@ -830,36 +831,36 @@
       ]
     },
     "mednafen_supergrafx": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-08T01:13:55Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "bc8cb32e7e73951f8ce307b4f0bb6b5bec1a8ed06746a55db19de0cd3f88b593",
           "soSize": 2960360,
-          "downloadSize": 2960360,
-          "urlPath": "lemuroid_core_mednafen_supergrafx/src/main/jniLibs/arm64-v8a/libmednafen_supergrafx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 409783,
+          "urlPath": "mednafen_supergrafx_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "d3bf4be882705a544a7c4d954df6aa4379e9b896a8f38655e5d50cfb9da636ce",
           "soSize": 1562360,
-          "downloadSize": 1562360,
-          "urlPath": "lemuroid_core_mednafen_supergrafx/src/main/jniLibs/armeabi-v7a/libmednafen_supergrafx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 314420,
+          "urlPath": "mednafen_supergrafx_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "f52ecc4ae7a0cfa373f146b7869b33df80a732b0f60385c702705d51f4c303fd",
           "soSize": 1859748,
-          "downloadSize": 1859748,
-          "urlPath": "lemuroid_core_mednafen_supergrafx/src/main/jniLibs/x86/libmednafen_supergrafx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 408000,
+          "urlPath": "mednafen_supergrafx_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "c8031475b59bc44084cca813e9dd93660cbdb13aef38f1d31960aaf4a7124967",
           "soSize": 3026504,
-          "downloadSize": 3026504,
-          "urlPath": "lemuroid_core_mednafen_supergrafx/src/main/jniLibs/x86_64/libmednafen_supergrafx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 432778,
+          "urlPath": "mednafen_supergrafx_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/beetle-supergrafx-libretro/commits",
@@ -875,36 +876,36 @@
       ]
     },
     "mednafen_vb": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-08T01:13:55Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "b444d8d0df7642e83621fe60af07b77bcaac2e71306770892f26ae3ce214c8ba",
           "soSize": 406288,
-          "downloadSize": 406288,
-          "urlPath": "lemuroid_core_mednafen_vb/src/main/jniLibs/arm64-v8a/libmednafen_vb_libretro_android.so",
-          "isZip": false
+          "downloadSize": 133646,
+          "urlPath": "mednafen_vb_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "aa1abb3b6be7d34f21e01503d89b6c53255ca6e5550b79b6654b7240d8cbabb1",
           "soSize": 232144,
-          "downloadSize": 232144,
-          "urlPath": "lemuroid_core_mednafen_vb/src/main/jniLibs/armeabi-v7a/libmednafen_vb_libretro_android.so",
-          "isZip": false
+          "downloadSize": 103456,
+          "urlPath": "mednafen_vb_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "99b513a0911cb18fab7d4adfaa4ddd84a6ec23b6afa6fdec4a5641fcf097879c",
           "soSize": 343800,
-          "downloadSize": 343800,
-          "urlPath": "lemuroid_core_mednafen_vb/src/main/jniLibs/x86/libmednafen_vb_libretro_android.so",
-          "isZip": false
+          "downloadSize": 133955,
+          "urlPath": "mednafen_vb_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "829cc243a1fd1b9f9758c55e84a842f1b73262afbffa513747eba58628bf3c14",
           "soSize": 410096,
-          "downloadSize": 410096,
-          "urlPath": "lemuroid_core_mednafen_vb/src/main/jniLibs/x86_64/libmednafen_vb_libretro_android.so",
-          "isZip": false
+          "downloadSize": 132925,
+          "urlPath": "mednafen_vb_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/beetle-vb-libretro/commits",
@@ -920,36 +921,36 @@
       ]
     },
     "mednafen_wswan": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "ffa49f8984a9afc72af507cab13a50a34fd1c22f035e2f35b4120747a69a29b7",
           "soSize": 1142792,
-          "downloadSize": 1142792,
-          "urlPath": "lemuroid_core_mednafen_wswan/src/main/jniLibs/arm64-v8a/libmednafen_wswan_libretro_android.so",
-          "isZip": false
+          "downloadSize": 97885,
+          "urlPath": "mednafen_wswan_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "434948831287bb274b8eca4e9c85ed8308b04c18de220d2e4f91fd15ade5d395",
           "soSize": 643320,
-          "downloadSize": 643320,
-          "urlPath": "lemuroid_core_mednafen_wswan/src/main/jniLibs/armeabi-v7a/libmednafen_wswan_libretro_android.so",
-          "isZip": false
+          "downloadSize": 97275,
+          "urlPath": "mednafen_wswan_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "d3cc9b2ce1c5ed2b0e010bc37a78e992af7699bf60c308608182868a5234cbd3",
           "soSize": 652444,
-          "downloadSize": 652444,
-          "urlPath": "lemuroid_core_mednafen_wswan/src/main/jniLibs/x86/libmednafen_wswan_libretro_android.so",
-          "isZip": false
+          "downloadSize": 94265,
+          "urlPath": "mednafen_wswan_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "779bd1fa6f3c9c0792951007fd136ca3bc4a8d4d6f96b36357feb2d15b1b2b9e",
           "soSize": 1147656,
-          "downloadSize": 1147656,
-          "urlPath": "lemuroid_core_mednafen_wswan/src/main/jniLibs/x86_64/libmednafen_wswan_libretro_android.so",
-          "isZip": false
+          "downloadSize": 107133,
+          "urlPath": "mednafen_wswan_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/beetle-wswan-libretro/commits",
@@ -965,36 +966,36 @@
       ]
     },
     "melonds": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "9915df9386e7dec21ef1a9584e56d1fb1386ff60e5cc3b5ea411b5926a02d8a0",
           "soSize": 6098584,
-          "downloadSize": 6098584,
-          "urlPath": "lemuroid_core_melonds/src/main/jniLibs/arm64-v8a/libmelonds_libretro_android.so",
-          "isZip": false
+          "downloadSize": 2003660,
+          "urlPath": "melonds_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "d53ede1cbda7a9b6a10ccef820d40bc0c2c71d0721e6dbec737e84c7914c6577",
           "soSize": 4086140,
-          "downloadSize": 4086140,
-          "urlPath": "lemuroid_core_melonds/src/main/jniLibs/armeabi-v7a/libmelonds_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1689478,
+          "urlPath": "melonds_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "5c6e558dba309b683bce5cea351a3eded7e9edbd7a9d83941e5ad109e2e7805d",
           "soSize": 5107680,
-          "downloadSize": 5107680,
-          "urlPath": "lemuroid_core_melonds/src/main/jniLibs/x86/libmelonds_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1797038,
+          "urlPath": "melonds_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "bcac4ee630ff57a271987c4f20ee6d2b565813e58a69d140c28dd7487e6cf97a",
           "soSize": 6324592,
-          "downloadSize": 6324592,
-          "urlPath": "lemuroid_core_melonds/src/main/jniLibs/x86_64/libmelonds_libretro_android.so",
-          "isZip": false
+          "downloadSize": 2057630,
+          "urlPath": "melonds_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/JesseTG/melonds-ds/commits",
@@ -1010,36 +1011,36 @@
       ]
     },
     "mgba": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "a1ff030b245016dea59a8cb56d56d7810491af07bc11a1b20ac4dce2908194be",
           "soSize": 2472272,
-          "downloadSize": 2472272,
-          "urlPath": "lemuroid_core_mgba/src/main/jniLibs/arm64-v8a/libmgba_libretro_android.so",
-          "isZip": false
+          "downloadSize": 419463,
+          "urlPath": "mgba_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "8d82c88a50f8708dccb9e7e4c22884b9600b462bbd8251435118c2820f90e461",
           "soSize": 1585532,
-          "downloadSize": 1585532,
-          "urlPath": "lemuroid_core_mgba/src/main/jniLibs/armeabi-v7a/libmgba_libretro_android.so",
-          "isZip": false
+          "downloadSize": 383066,
+          "urlPath": "mgba_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "12d8ef5262cd1f0397a513b1e45e1d18b9f5d9e3c33fe8bb2498ba9846e69071",
           "soSize": 1732360,
-          "downloadSize": 1732360,
-          "urlPath": "lemuroid_core_mgba/src/main/jniLibs/x86/libmgba_libretro_android.so",
-          "isZip": false
+          "downloadSize": 422706,
+          "urlPath": "mgba_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "712643e18990e6e9d8e4d61b2444f89567a4a2aeb1f4faed7cfb6cc77ca8a8b2",
           "soSize": 2494000,
-          "downloadSize": 2494000,
-          "urlPath": "lemuroid_core_mgba/src/main/jniLibs/x86_64/libmgba_libretro_android.so",
-          "isZip": false
+          "downloadSize": 420414,
+          "urlPath": "mgba_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/mgba-emu/mgba/commits",
@@ -1055,36 +1056,36 @@
       ]
     },
     "mupen64plus_next_gles3": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "41e3733bab6c5cda6e6d883c7599635f2e05285572d6a7e68d8b3f95c5df2815",
           "soSize": 6203512,
-          "downloadSize": 6203512,
-          "urlPath": "lemuroid_core_mupen64plus_next_gles3/src/main/jniLibs/arm64-v8a/libmupen64plus_next_gles3_libretro_android.so",
-          "isZip": false
+          "downloadSize": 2201409,
+          "urlPath": "mupen64plus_next_gles3_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "5f2044855627838da6b6dec229dc2e8bf3b6ce16412df39be1fe33ab19b9fd74",
           "soSize": 6070624,
-          "downloadSize": 6070624,
-          "urlPath": "lemuroid_core_mupen64plus_next_gles3/src/main/jniLibs/armeabi-v7a/libmupen64plus_next_gles3_libretro_android.so",
-          "isZip": false
+          "downloadSize": 2307655,
+          "urlPath": "mupen64plus_next_gles3_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "e990c80716bc9938dfa080c34ed496b17b344b4f15c27e2787e847d757d9133a",
           "soSize": 3662764,
-          "downloadSize": 3662764,
-          "urlPath": "lemuroid_core_mupen64plus_next_gles3/src/main/jniLibs/x86/libmupen64plus_next_gles3_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1344368,
+          "urlPath": "mupen64plus_next_gles3_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "66594c1058a5eea03037bd07f112e29a61c48055c4fd35f9f95ff66735be38c1",
           "soSize": 3680848,
-          "downloadSize": 3680848,
-          "urlPath": "lemuroid_core_mupen64plus_next_gles3/src/main/jniLibs/x86_64/libmupen64plus_next_gles3_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1324789,
+          "urlPath": "mupen64plus_next_gles3_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/mupen64plus-libretro-nx/commits",
@@ -1107,28 +1108,28 @@
           "sha256": "f2846f91ce82153f4c7f47c13e7f5fa764f1f2223d3f04780b9b97e0b17552d9",
           "soSize": 5631728,
           "downloadSize": 2559432,
-          "urlPath": "downloadable_cores/nano_j2me/arm64-v8a/nano_j2me_libretro_android.so.zip",
+          "urlPath": "nano_j2me_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "2a36a0e3f10c9bf23b1442fe9d58d7e63bfb4b5ea1e4bc801eda6aa2e91f5a20",
           "soSize": 4644788,
           "downloadSize": 2505284,
-          "urlPath": "downloadable_cores/nano_j2me/armeabi-v7a/nano_j2me_libretro_android.so.zip",
+          "urlPath": "nano_j2me_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
           "sha256": "da39d303126a54f869e140776a340b0b3d1c3181a7bbcece6cf189b5fb629481",
           "soSize": 5323088,
           "downloadSize": 2585519,
-          "urlPath": "downloadable_cores/nano_j2me/x86/nano_j2me_libretro_android.so.zip",
+          "urlPath": "nano_j2me_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
           "sha256": "c38e415a0b5a232a9ab306a91ee69d0e46b2f6267429f3829862a8a3c5d59014",
           "soSize": 5705968,
           "downloadSize": 2622651,
-          "urlPath": "downloadable_cores/nano_j2me/x86_64/nano_j2me_libretro_android.so.zip",
+          "urlPath": "nano_j2me_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
@@ -1149,36 +1150,36 @@
       ]
     },
     "opera": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "6f1ea2e84491742de93c00dc92ca1400dc67f73a2f4aedc05b22767faf380f1b",
           "soSize": 479096,
-          "downloadSize": 479096,
-          "urlPath": "lemuroid_core_opera/src/main/jniLibs/arm64-v8a/libopera_libretro_android.so",
-          "isZip": false
+          "downloadSize": 213220,
+          "urlPath": "opera_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "ebf1181a67e756f693afc2c45628ee5192e8fc8489a99d52bbea447c2604db88",
           "soSize": 290376,
-          "downloadSize": 290376,
-          "urlPath": "lemuroid_core_opera/src/main/jniLibs/armeabi-v7a/libopera_libretro_android.so",
-          "isZip": false
+          "downloadSize": 164020,
+          "urlPath": "opera_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "b04b8953417b0b5efbdc231b5d25e85d365fb1786e53be0ef6f6735296a265d0",
           "soSize": 519388,
-          "downloadSize": 519388,
-          "urlPath": "lemuroid_core_opera/src/main/jniLibs/x86/libopera_libretro_android.so",
-          "isZip": false
+          "downloadSize": 235475,
+          "urlPath": "opera_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "a9613beab7b599c434b3a43133cb31e09841dd392193332b21dd814e73833167",
           "soSize": 544480,
-          "downloadSize": 544480,
-          "urlPath": "lemuroid_core_opera/src/main/jniLibs/x86_64/libopera_libretro_android.so",
-          "isZip": false
+          "downloadSize": 237081,
+          "urlPath": "opera_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/opera-libretro/commits",
@@ -1194,36 +1195,36 @@
       ]
     },
     "pcsx_rearmed": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "de26ca5afd35e26070aa4f6c8d8a628fd1667bfe981537f35e30aad11c4fbbf3",
           "soSize": 1578408,
-          "downloadSize": 1578408,
-          "urlPath": "lemuroid_core_pcsx_rearmed/src/main/jniLibs/arm64-v8a/libpcsx_rearmed_libretro_android.so",
-          "isZip": false
+          "downloadSize": 515585,
+          "urlPath": "pcsx_rearmed_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "8ccffcd401cac22002dc2e8a80271dce8acd4d09c068fcd74089601fc0836255",
           "soSize": 1233652,
-          "downloadSize": 1233652,
-          "urlPath": "lemuroid_core_pcsx_rearmed/src/main/jniLibs/armeabi-v7a/libpcsx_rearmed_libretro_android.so",
-          "isZip": false
+          "downloadSize": 521207,
+          "urlPath": "pcsx_rearmed_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "efe498697967fd7f40e9fef2de8d162eb8da56afa8e7501a19e2e141cdf73186",
           "soSize": 1633752,
-          "downloadSize": 1633752,
-          "urlPath": "lemuroid_core_pcsx_rearmed/src/main/jniLibs/x86/libpcsx_rearmed_libretro_android.so",
-          "isZip": false
+          "downloadSize": 620180,
+          "urlPath": "pcsx_rearmed_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "8666e7f8c85c7cf09b7926e3c4b28038445e5b9881887c50b38b4fd9a186c14f",
           "soSize": 1992872,
-          "downloadSize": 1992872,
-          "urlPath": "lemuroid_core_pcsx_rearmed/src/main/jniLibs/x86_64/libpcsx_rearmed_libretro_android.so",
-          "isZip": false
+          "downloadSize": 629592,
+          "urlPath": "pcsx_rearmed_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/pcsx_rearmed/commits",
@@ -1239,36 +1240,36 @@
       ]
     },
     "picodrive": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "adf2bdb6c9744106f56bd5db8d3af65784fe4956610d9b2027e06731d4a49740",
           "soSize": 1621832,
-          "downloadSize": 1621832,
-          "urlPath": "lemuroid_core_picodrive/src/main/jniLibs/arm64-v8a/libpicodrive_libretro_android.so",
-          "isZip": false
+          "downloadSize": 604857,
+          "urlPath": "picodrive_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "f1b584a024d8b3bee7adfe588cddb48d0dbc3ec59730aaf0a4c5611b634d6a3d",
           "soSize": 1628688,
-          "downloadSize": 1628688,
-          "urlPath": "lemuroid_core_picodrive/src/main/jniLibs/armeabi-v7a/libpicodrive_libretro_android.so",
-          "isZip": false
+          "downloadSize": 631831,
+          "urlPath": "picodrive_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "709cc5a9b5d08a4c863f2bd1a7b74c1a0dc7c936b268025e7db96e7ba0a7fb89",
           "soSize": 1509600,
-          "downloadSize": 1509600,
-          "urlPath": "lemuroid_core_picodrive/src/main/jniLibs/x86/libpicodrive_libretro_android.so",
-          "isZip": false
+          "downloadSize": 579751,
+          "urlPath": "picodrive_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "1d9b09869dc77e9a69b4c669566cdcc2cc7e3b104278ab1922b1a9dadc73b447",
           "soSize": 1646592,
-          "downloadSize": 1646592,
-          "urlPath": "lemuroid_core_picodrive/src/main/jniLibs/x86_64/libpicodrive_libretro_android.so",
-          "isZip": false
+          "downloadSize": 620767,
+          "urlPath": "picodrive_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/picodrive/commits",
@@ -1284,36 +1285,36 @@
       ]
     },
     "pokemini": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-08T01:13:55Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "2f16388be8c3e9523c1e00a3beec3a36b9492ab3a0d0d03b372605d6bde09ed9",
           "soSize": 298856,
-          "downloadSize": 298856,
-          "urlPath": "lemuroid_core_pokemini/src/main/jniLibs/arm64-v8a/libpokemini_libretro_android.so",
-          "isZip": false
+          "downloadSize": 85514,
+          "urlPath": "pokemini_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "d8f48a50cb8b7c959733c6d888813b006ee2c9762ed63ff4fea58a6f8ee018b1",
           "soSize": 180468,
-          "downloadSize": 180468,
-          "urlPath": "lemuroid_core_pokemini/src/main/jniLibs/armeabi-v7a/libpokemini_libretro_android.so",
-          "isZip": false
+          "downloadSize": 67487,
+          "urlPath": "pokemini_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "3e3d6b10b06b0c93eba1ba1c03a608a83c957ec163a14c5f39bc89298a380bfe",
           "soSize": 289980,
-          "downloadSize": 289980,
-          "urlPath": "lemuroid_core_pokemini/src/main/jniLibs/x86/libpokemini_libretro_android.so",
-          "isZip": false
+          "downloadSize": 89863,
+          "urlPath": "pokemini_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "6799bb45bd253973565b41be8a08a2a95aaa1f12244538b9f5a3cdd6f06677fa",
           "soSize": 324904,
-          "downloadSize": 324904,
-          "urlPath": "lemuroid_core_pokemini/src/main/jniLibs/x86_64/libpokemini_libretro_android.so",
-          "isZip": false
+          "downloadSize": 86939,
+          "urlPath": "pokemini_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/PokeMini/commits",
@@ -1329,36 +1330,36 @@
       ]
     },
     "ppsspp": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "ff6688c60d38780bfb9325d972a5e0e98ee4cce88aa16b13c89b0b875391472a",
           "soSize": 21007432,
-          "downloadSize": 21007432,
-          "urlPath": "lemuroid_core_ppsspp/src/main/jniLibs/arm64-v8a/libppsspp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 8436785,
+          "urlPath": "ppsspp_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "608e23d630a51289e76694fdee20760f71c5c9ffd8e89823547d8fbc477f5236",
           "soSize": 15598276,
-          "downloadSize": 15598276,
-          "urlPath": "lemuroid_core_ppsspp/src/main/jniLibs/armeabi-v7a/libppsspp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 7868088,
+          "urlPath": "ppsspp_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "828308e23ad274a4f1f4a5658ed1a616f8bf0565b9a40fb6a0fff29abdf5560e",
           "soSize": 22703012,
-          "downloadSize": 22703012,
-          "urlPath": "lemuroid_core_ppsspp/src/main/jniLibs/x86/libppsspp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 8998584,
+          "urlPath": "ppsspp_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "6e685db5e7bb1373e7755733c4fc935383537bf72d1a1d7f668d6cd985784618",
           "soSize": 22625768,
-          "downloadSize": 22625768,
-          "urlPath": "lemuroid_core_ppsspp/src/main/jniLibs/x86_64/libppsspp_libretro_android.so",
-          "isZip": false
+          "downloadSize": 8888380,
+          "urlPath": "ppsspp_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/hrydgard/ppsspp/commits",
@@ -1374,36 +1375,36 @@
       ]
     },
     "prosystem": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "87335c02fdfb0c45d2a386b5f8d2ee6c220115f69ba9a0b7a9949aa7fb85bf55",
           "soSize": 176632,
-          "downloadSize": 176632,
-          "urlPath": "lemuroid_core_prosystem/src/main/jniLibs/arm64-v8a/libprosystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 47480,
+          "urlPath": "prosystem_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "8b5eeecad6ab2f5c84d7a4908cc3ada5e907bcfddd93aab6e196f067716a6364",
           "soSize": 132248,
-          "downloadSize": 132248,
-          "urlPath": "lemuroid_core_prosystem/src/main/jniLibs/armeabi-v7a/libprosystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 36284,
+          "urlPath": "prosystem_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "4e13a075b9328a1a92867242b270e2c911605a528c72a7174930566a3851cba9",
           "soSize": 166960,
-          "downloadSize": 166960,
-          "urlPath": "lemuroid_core_prosystem/src/main/jniLibs/x86/libprosystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 47866,
+          "urlPath": "prosystem_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "9e4591af5d0dca3d2aec4065b2b079723fa92667d31e12de7242fe7ae3beb7a2",
           "soSize": 176696,
-          "downloadSize": 176696,
-          "urlPath": "lemuroid_core_prosystem/src/main/jniLibs/x86_64/libprosystem_libretro_android.so",
-          "isZip": false
+          "downloadSize": 48310,
+          "urlPath": "prosystem_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/prosystem-libretro/commits",
@@ -1419,36 +1420,36 @@
       ]
     },
     "snes9x": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "59a0f4c1c5067467e6ef132a6764da2758f7687e05ee3c2d386cfbade99951c5",
           "soSize": 3089840,
-          "downloadSize": 3089840,
-          "urlPath": "lemuroid_core_snes9x/src/main/jniLibs/arm64-v8a/libsnes9x_libretro_android.so",
-          "isZip": false
+          "downloadSize": 915866,
+          "urlPath": "snes9x_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "362152298679157f322348e9cbea37f87a0c313a2d59cf787d30e531c3be99a5",
           "soSize": 1829956,
-          "downloadSize": 1829956,
-          "urlPath": "lemuroid_core_snes9x/src/main/jniLibs/armeabi-v7a/libsnes9x_libretro_android.so",
-          "isZip": false
+          "downloadSize": 843432,
+          "urlPath": "snes9x_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "69a47c883487a736ff50ad660087d2286f26d3de0b6c4be8af6583a3bb2830b9",
           "soSize": 3174764,
-          "downloadSize": 3174764,
-          "urlPath": "lemuroid_core_snes9x/src/main/jniLibs/x86/libsnes9x_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1067199,
+          "urlPath": "snes9x_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "823f9e2840bdc2ab0f8d4be593f24b1874d99435710fc900fc8d1bf4eaeff5e9",
           "soSize": 3324320,
-          "downloadSize": 3324320,
-          "urlPath": "lemuroid_core_snes9x/src/main/jniLibs/x86_64/libsnes9x_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1036984,
+          "urlPath": "snes9x_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/snes9x/commits",
@@ -1464,36 +1465,36 @@
       ]
     },
     "stella": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "311ae8822568a35aee1246b06b368005b00bacb88f99e75b38f4dc96a09c41d0",
           "soSize": 6870280,
-          "downloadSize": 6870280,
-          "urlPath": "lemuroid_core_stella/src/main/jniLibs/arm64-v8a/libstella_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1556692,
+          "urlPath": "stella_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "e4f2cb2cde0ec2b8b5846b4544ba2aaa7f9e603cc58806e03c4f1db33fcfaa43",
           "soSize": 3366668,
-          "downloadSize": 3366668,
-          "urlPath": "lemuroid_core_stella/src/main/jniLibs/armeabi-v7a/libstella_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1199121,
+          "urlPath": "stella_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "f5e6946344817f41d83228451ddb6444fcff219e116a9bea69d529f5deccfc63",
           "soSize": 4778316,
-          "downloadSize": 4778316,
-          "urlPath": "lemuroid_core_stella/src/main/jniLibs/x86/libstella_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1563700,
+          "urlPath": "stella_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "210d1a3c12d58b582c367f1a6f6fe00076f8d18f2c393f6d8eeb0f7eca26cedb",
           "soSize": 6955568,
-          "downloadSize": 6955568,
-          "urlPath": "lemuroid_core_stella/src/main/jniLibs/x86_64/libstella_libretro_android.so",
-          "isZip": false
+          "downloadSize": 1588975,
+          "urlPath": "stella_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/stella-emu/stella/commits",
@@ -1516,28 +1517,28 @@
           "sha256": "f821dced76e10a183f93b7c43fd794aff8a6066b361901b4022940ba51a8f494",
           "soSize": 5699776,
           "downloadSize": 1740600,
-          "urlPath": "downloadable_cores/swanstation/arm64-v8a/swanstation_libretro_android.so.zip",
+          "urlPath": "swanstation_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "95a790daaa5c5151ce77aedf2c4905587808efbfac4f60cbde77c53225fe11d9",
           "soSize": 5211144,
           "downloadSize": 1734652,
-          "urlPath": "downloadable_cores/swanstation/armeabi-v7a/swanstation_libretro_android.so.zip",
+          "urlPath": "swanstation_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
           "sha256": "e7798c6862dc55efcb025e802120805565d84c65a96787e973bc6e57afe0e03b",
           "soSize": 5244144,
           "downloadSize": 1650116,
-          "urlPath": "downloadable_cores/swanstation/x86/swanstation_libretro_android.so.zip",
+          "urlPath": "swanstation_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
           "sha256": "fbeb4a42632134b3ce12a5162f60a78915a3fd56376513f02d058a0ffdb8f117",
           "soSize": 5791824,
           "downloadSize": 1788590,
-          "urlPath": "downloadable_cores/swanstation/x86_64/swanstation_libretro_android.so.zip",
+          "urlPath": "swanstation_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
@@ -1554,36 +1555,36 @@
       ]
     },
     "vecx": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-08T01:13:55Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "512f3b802a0ca90c1143f1e16ce8d8a4d50b484d313b433bdc30f8c98fe5b3b6",
           "soSize": 120896,
-          "downloadSize": 120896,
-          "urlPath": "lemuroid_core_vecx/src/main/jniLibs/arm64-v8a/libvecx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 39593,
+          "urlPath": "vecx_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "1c87dac1169a3cc180a4618c02e33d2428dbcbbdf580a73b3c1e050d5f2b89e9",
           "soSize": 71348,
-          "downloadSize": 71348,
-          "urlPath": "lemuroid_core_vecx/src/main/jniLibs/armeabi-v7a/libvecx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 33065,
+          "urlPath": "vecx_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "2f74e6cf94faa68642c821f3933c379d169f20da24b97bd7657f052deae9b43c",
           "soSize": 96536,
-          "downloadSize": 96536,
-          "urlPath": "lemuroid_core_vecx/src/main/jniLibs/x86/libvecx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 38254,
+          "urlPath": "vecx_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "6be22e6b0e4c2b42baef7fa5d8ceead1bb1601e8c8e02403a5212b8e3c39ca6e",
           "soSize": 120320,
-          "downloadSize": 120320,
-          "urlPath": "lemuroid_core_vecx/src/main/jniLibs/x86_64/libvecx_libretro_android.so",
-          "isZip": false
+          "downloadSize": 41021,
+          "urlPath": "vecx_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/libretro-vecx/commits",
@@ -1599,36 +1600,36 @@
       ]
     },
     "virtualjaguar": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-20T10:03:47Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "0be15b26201b453224d83ef37a5d069b70528eefccb4b229954ef22dec18aac0",
           "soSize": 2518952,
-          "downloadSize": 2518952,
-          "urlPath": "lemuroid_core_virtualjaguar/src/main/jniLibs/arm64-v8a/libvirtualjaguar_libretro_android.so",
-          "isZip": false
+          "downloadSize": 833971,
+          "urlPath": "virtualjaguar_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "cf642522f061511f67770e4daffe07ea1c720f41ad9730c43b772649befe9d47",
           "soSize": 1897772,
-          "downloadSize": 1897772,
-          "urlPath": "lemuroid_core_virtualjaguar/src/main/jniLibs/armeabi-v7a/libvirtualjaguar_libretro_android.so",
-          "isZip": false
+          "downloadSize": 777243,
+          "urlPath": "virtualjaguar_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "d32de0824f4062e82dea36463fa01d44896b2465b4db7124226680ffa79007ba",
           "soSize": 2393608,
-          "downloadSize": 2393608,
-          "urlPath": "lemuroid_core_virtualjaguar/src/main/jniLibs/x86/libvirtualjaguar_libretro_android.so",
-          "isZip": false
+          "downloadSize": 841208,
+          "urlPath": "virtualjaguar_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "7d9f479f9eff94ef2680567851edc32978da12cbc596b56c0d5bceccd99ab781",
           "soSize": 2586960,
-          "downloadSize": 2586960,
-          "urlPath": "lemuroid_core_virtualjaguar/src/main/jniLibs/x86_64/libvirtualjaguar_libretro_android.so",
-          "isZip": false
+          "downloadSize": 891723,
+          "urlPath": "virtualjaguar_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/virtualjaguar-libretro/commits",
@@ -1651,14 +1652,14 @@
           "sha256": "a90b81700a5c59b56029ed5832b7ebed77c489a2d30660ab433487fbb30d21fe",
           "soSize": 32763120,
           "downloadSize": 12051414,
-          "urlPath": "downloadable_cores/vita3k/arm64-v8a/vita3k_libretro_android.so.zip",
+          "urlPath": "vita3k_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "x86_64": {
           "sha256": "1e6a286eeaf6444b410928d0af3600d9795574bf6d354d08683bb3fde37cac70",
           "soSize": 36410680,
           "downloadSize": 12809575,
-          "urlPath": "downloadable_cores/vita3k/x86_64/vita3k_libretro_android.so.zip",
+          "urlPath": "vita3k_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
@@ -1675,36 +1676,36 @@
       ]
     },
     "yabasanshiro": {
-      "kind": "bundled",
+      "kind": "downloadable",
       "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
           "sha256": "17bc4aee68f6b72624312f75351dd5a2393b0b0b2c39ead5dda2ecd12c035a6c",
           "soSize": 1564616,
-          "downloadSize": 1564616,
-          "urlPath": "lemuroid_core_yabasanshiro/src/main/jniLibs/arm64-v8a/libyabasanshiro_libretro_android.so",
-          "isZip": false
+          "downloadSize": 524026,
+          "urlPath": "yabasanshiro_libretro_android-arm64-v8a.zip",
+          "isZip": true
         },
         "armeabi-v7a": {
           "sha256": "89ea3650aea36b4e8908dbd1a24e89ee5fb6abc5403e39c0a1f0832de572d822",
           "soSize": 1278700,
-          "downloadSize": 1278700,
-          "urlPath": "lemuroid_core_yabasanshiro/src/main/jniLibs/armeabi-v7a/libyabasanshiro_libretro_android.so",
-          "isZip": false
+          "downloadSize": 500018,
+          "urlPath": "yabasanshiro_libretro_android-armeabi-v7a.zip",
+          "isZip": true
         },
         "x86": {
           "sha256": "d99ddf59da3429232942c6a4363a18e532f4fcb2c8ce957f367793bfd8991b9c",
           "soSize": 1477956,
-          "downloadSize": 1477956,
-          "urlPath": "lemuroid_core_yabasanshiro/src/main/jniLibs/x86/libyabasanshiro_libretro_android.so",
-          "isZip": false
+          "downloadSize": 518653,
+          "urlPath": "yabasanshiro_libretro_android-x86.zip",
+          "isZip": true
         },
         "x86_64": {
           "sha256": "12bcbceb458425f83ddd3d42d71f954525190d34e3ed5e67eca5f7362b14c4e9",
           "soSize": 1515352,
-          "downloadSize": 1515352,
-          "urlPath": "lemuroid_core_yabasanshiro/src/main/jniLibs/x86_64/libyabasanshiro_libretro_android.so",
-          "isZip": false
+          "downloadSize": 520315,
+          "urlPath": "yabasanshiro_libretro_android-x86_64.zip",
+          "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/yabause/commits",
