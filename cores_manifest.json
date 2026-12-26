@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T10:18:48Z",
-  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261224-1015/",
+  "generatedAt": "2026-12-26T18:42:27Z",
+  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261226-1841/",
   "cores": {
     "a5200": {
       "kind": "downloadable",
@@ -50,30 +50,30 @@
     },
     "armsx2": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-22T17:19:42Z",
+      "updatedAt": "2026-12-26T18:42:27Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "1551dc81f86c3cb51f84cb878027c3dbcb1cabf3e55680232430a1d8460db660",
-          "soSize": 32044152,
-          "downloadSize": 11767249,
+          "sha256": "80df41a81c2376b7f62e2c40815ba10ae93c3f29f56f2bb961860f9d246090f5",
+          "soSize": 29948064,
+          "downloadSize": 12108849,
           "urlPath": "armsx2_libretro_android-arm64-v8a.zip",
           "isZip": true
         }
       },
       "changelogUrl": "https://github.com/BetterCallShiv/ARMSX2/releases/tag/android-latest",
       "changes": [
-        "f5dba9e Fix hang when closing a stopped game",
-        "b2e6fb0 Add frame callback for achievements",
-        "1a298ed Share PS2 memory with the app",
-        "785eea9 libretro: close the GS when the frontend takes its GL context away",
-        "632f168 libretro: one maximum picture size and one geometry for both renderers",
-        "920476f libretro: size the GL canvas to the picture and tell the frontend its geometry",
-        "75dc43b libretro: shorter Anti-Blur help and Fast Boot comment",
-        "71d4941 libretro: let the Fast Boot option decide the boot"
+        "1e712fa Remove extra comments from custom Vulkan driver changes",
+        "2567a31 Fix libretro reset ordering, VKLibretro lifecycle, Android symbol hiding, and CI guards",
+        "24d855e VKLibretro: use frontend get_instance_proc_addr for custom Vulkan drivers",
+        "fd8e600 Global settings: the player is told when they could not be saved",
+        "be33625 libretro: the settings file is written under the settings lock",
+        "f27a3b9 libretro: a second game loads without closing the core",
+        "3c276a3 Host: the other programs without translated plurals use the same function",
+        "7eb05ac libretro: removing a disc keeps the selected one"
       ],
       "sources": [
-        "https://github.com/ARMSX2/ARMSX2/commit/c1bd6b2a6f3f5d1f204aa04a06629ce9177d1fe1",
-        "https://github.com/BetterCallShiv/ARMSX2/commit/68419a2ddeb98e12db0d740176766b3759380086"
+        "https://github.com/ARMSX2/ARMSX2/commit/b54f32205e4bb26fc2da652ea2c9474638363a69",
+        "https://github.com/BetterCallShiv/ARMSX2/commit/0baf17702a91587f7f6a7345b19fdda5299650ee"
       ]
     },
     "atari800": {
@@ -697,47 +697,40 @@
     },
     "mame2003_plus": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-20T10:03:47Z",
+      "updatedAt": "2026-12-14T11:19:45Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "de599d24bfd29f28b8a9b934cb9f2c58e81894369721edeefcb6a4d2c4d97878",
-          "soSize": 44566896,
-          "downloadSize": 10669203,
+          "sha256": "fdad36a6c30c1b31a8bfbc200ee5fc541127ef31e5135bf59fdc410858d4b166",
+          "soSize": 44814976,
+          "downloadSize": 10018263,
           "urlPath": "mame2003_plus_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
-          "sha256": "bf83626f58ae4c77f73aa49a52222acc91432a5eae1b862718f34f30960d274c",
-          "soSize": 28021012,
-          "downloadSize": 8606154,
+          "sha256": "88fa6bbb98336c028480708ceedeba46551273cd4259d096c36d9a5ce8c560a6",
+          "soSize": 27709876,
+          "downloadSize": 8027964,
           "urlPath": "mame2003_plus_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
-          "sha256": "71675a0c873197dc487b98e4c48b24e3db7b7440d95824238ea3922519d009e8",
-          "soSize": 36583428,
-          "downloadSize": 9993127,
+          "sha256": "b8a830ffd7d4ec7a255e55c8291696b6e558c4c70f49b128121eb446f969b398",
+          "soSize": 35276036,
+          "downloadSize": 9546754,
           "urlPath": "mame2003_plus_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "88d5d6bc0a79d74b2d0d78a0db15ab238cb91b3f24221b1205a3fa76bde7dc3b",
-          "soSize": 45089872,
-          "downloadSize": 10931897,
+          "sha256": "89cdbefdda1ed6461f109801bdf02b21bdd7ed8f8c6bfdd11835dfb34983d8a2",
+          "soSize": 45022368,
+          "downloadSize": 10497788,
           "urlPath": "mame2003_plus_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
       "changelogUrl": "https://github.com/libretro/mame2003-plus-libretro/commits",
       "changes": [
-        "457f5c7 Merge pull request #2256 from grant2258/nvram",
-        "6428281 fix loads",
-        "b696b6d add 16/32 nvram helpers",
-        "d4b3697 Mention Astrocade",
-        "14c10bd Astrocade: update from #2252 on master's code (Professor Pac-Man playable, stereo) (#2253)",
-        "bb6b329 IGS PGM2: Oriental Legend 2, Knights of Valour 2 New Legend, DoDonPachi Dai-Ou-Jou Tamashii, Knights of Valour 3, The...",
-        "d2231ed Generate XML DAT: write it a slice per frame, with an OSD message whe\u2026 (#2250)",
-        "069769f Fix the C89/gnu89 builds (Android, MSVC 2005/2010, consoles): INLINE is static __inline (#2248)"
+        "Back to the version from AlphaLemuroid 1.1.8, because the new one is still changing a lot"
       ]
     },
     "mednafen_ngp": {
