@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T18:42:27Z",
-  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261226-1841/",
+  "generatedAt": "2026-12-26T21:45:58Z",
+  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261226-2145/",
   "cores": {
     "a5200": {
       "kind": "downloadable",
@@ -1095,51 +1095,51 @@
     },
     "nano_j2me": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-24T09:15:32Z",
+      "updatedAt": "2026-12-26T21:45:58Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "f2846f91ce82153f4c7f47c13e7f5fa764f1f2223d3f04780b9b97e0b17552d9",
-          "soSize": 5631728,
-          "downloadSize": 2559432,
+          "sha256": "f7a470ca05189606cbfc666e5624ddc02586c9c445562178175f815ab4d1cf23",
+          "soSize": 5838344,
+          "downloadSize": 2617970,
           "urlPath": "nano_j2me_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
-          "sha256": "2a36a0e3f10c9bf23b1442fe9d58d7e63bfb4b5ea1e4bc801eda6aa2e91f5a20",
-          "soSize": 4644788,
-          "downloadSize": 2505284,
+          "sha256": "82324d84bbe217955cc005fdd7d16ad85cc8e59b15183c1150a6e39c6a0d8441",
+          "soSize": 4760848,
+          "downloadSize": 2555188,
           "urlPath": "nano_j2me_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
-          "sha256": "da39d303126a54f869e140776a340b0b3d1c3181a7bbcece6cf189b5fb629481",
-          "soSize": 5323088,
-          "downloadSize": 2585519,
+          "sha256": "ed2ceddf5f95be295c67cd75555be40fd65f413cc1054279328dadc2a8a4f034",
+          "soSize": 5466920,
+          "downloadSize": 2638972,
           "urlPath": "nano_j2me_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "c38e415a0b5a232a9ab306a91ee69d0e46b2f6267429f3829862a8a3c5d59014",
-          "soSize": 5705968,
-          "downloadSize": 2622651,
+          "sha256": "66f79a4cf1f786025c4b0ca6c3079d0d3cc0b75b6a40ac8dd3e14bd980de39bc",
+          "soSize": 5900560,
+          "downloadSize": 2680083,
           "urlPath": "nano_j2me_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
       "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest",
       "changes": [
-        "c7e1172 3D: roads, cars and textures that were missing, black or white, for example in Asphalt 3, NFS ProStreet and Hummer Jump and Race",
-        "c7e1172 3D: camera, animations, shots and see-through parts work as they should, for example in Midnight Pool 3D and Ops Sniper 3D",
-        "c7e1172 3D: all texture modes and surfaces with two textures, for example the grass in Golf Tour",
-        "c7e1172 Fixed games that stopped or hung while loading, for example Alexia the Great, Micro Counter Strike and 3D Fast and Furious",
-        "ab9376c Upscaling: draws games at 2x, 3x or 4x with four texture filters (nearest, smooth, pixel art, FSR)",
-        "ab9376c Text fields open the Android keyboard, files with several games ask which one starts",
-        "0a8ac0c All screen sizes from 64x64 to 1024x1024 and six more phone models",
-        "0a8ac0c Fixed games that got stuck, loaded very slowly or lost key presses, for example Assassin's Creed and Zuma's Revenge"
+        "b38f165 Important: save states made before this update no longer load. Save inside the game first, those saves still work",
+        "7b31a76 Fixes Android build, release tags, and upstream sync workflow",
+        "b6121c4 android: request Bluetooth runtime permissions on first use",
+        "c7e1172 Fix 3D games and add all texture modes",
+        "d87611c Add better logging",
+        "ab9376c Add upscaling, text input and game selection",
+        "ffa2218 Fix core tests in build workflow",
+        "0a8ac0c Add AlphaLemuroid fixes and Android build workflow"
       ],
       "sources": [
-        "https://github.com/lucinhu/nano_j2me/commit/274cc4896070f1d62b78d7eb7e07e75a4dd4b666",
-        "https://github.com/BetterCallShiv/nano_j2me/commit/c7e11724a151f477c8cee1cfd7ac62abd749ddfd"
+        "https://github.com/lucinhu/nano_j2me/commit/ae0ee8f69cdcb9cdb1fb5ea8e9ebc9a55aea31af",
+        "https://github.com/BetterCallShiv/nano_j2me/commit/7b31a766674868eb5f80589662604f90806e5adb"
       ]
     },
     "opera": {
