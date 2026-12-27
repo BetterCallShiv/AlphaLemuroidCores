@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T21:45:58Z",
-  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261226-2145/",
+  "generatedAt": "2026-12-27T09:05:35Z",
+  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261227-0904/",
   "cores": {
     "a5200": {
       "kind": "downloadable",
@@ -1095,33 +1095,33 @@
     },
     "nano_j2me": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-26T21:45:58Z",
+      "updatedAt": "2026-12-27T09:05:35Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "f7a470ca05189606cbfc666e5624ddc02586c9c445562178175f815ab4d1cf23",
-          "soSize": 5838344,
-          "downloadSize": 2617970,
+          "sha256": "ec1b0e5a0363809014d9961941245b8c9f4b0cecc43b02a624622acf6d248942",
+          "soSize": 5848768,
+          "downloadSize": 2623486,
           "urlPath": "nano_j2me_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
-          "sha256": "82324d84bbe217955cc005fdd7d16ad85cc8e59b15183c1150a6e39c6a0d8441",
-          "soSize": 4760848,
-          "downloadSize": 2555188,
+          "sha256": "3e8b8244ba7423884c6381d27c250f3c0569288f2d17a14c4b16f0804c67f045",
+          "soSize": 4768172,
+          "downloadSize": 2561077,
           "urlPath": "nano_j2me_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
-          "sha256": "ed2ceddf5f95be295c67cd75555be40fd65f413cc1054279328dadc2a8a4f034",
-          "soSize": 5466920,
-          "downloadSize": 2638972,
+          "sha256": "81bdba9e21b35289b33c7909cf0ed446de50bb6507a97eb7320b3ae97125e585",
+          "soSize": 5478536,
+          "downloadSize": 2645232,
           "urlPath": "nano_j2me_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "66f79a4cf1f786025c4b0ca6c3079d0d3cc0b75b6a40ac8dd3e14bd980de39bc",
-          "soSize": 5900560,
-          "downloadSize": 2680083,
+          "sha256": "327af0699516e1b3861125eb7f2083311cc55417dc5fd0e15718c8dd6817cc09",
+          "soSize": 5912616,
+          "downloadSize": 2686029,
           "urlPath": "nano_j2me_libretro_android-x86_64.zip",
           "isZip": true
         }
@@ -1129,17 +1129,17 @@
       "changelogUrl": "https://github.com/BetterCallShiv/nano_j2me/releases/tag/android-latest",
       "changes": [
         "b38f165 Important: save states made before this update no longer load. Save inside the game first, those saves still work",
+        "021366a Add optional soft key names and menu",
         "7b31a76 Fixes Android build, release tags, and upstream sync workflow",
         "b6121c4 android: request Bluetooth runtime permissions on first use",
         "c7e1172 Fix 3D games and add all texture modes",
         "d87611c Add better logging",
         "ab9376c Add upscaling, text input and game selection",
-        "ffa2218 Fix core tests in build workflow",
-        "0a8ac0c Add AlphaLemuroid fixes and Android build workflow"
+        "ffa2218 Fix core tests in build workflow"
       ],
       "sources": [
         "https://github.com/lucinhu/nano_j2me/commit/ae0ee8f69cdcb9cdb1fb5ea8e9ebc9a55aea31af",
-        "https://github.com/BetterCallShiv/nano_j2me/commit/7b31a766674868eb5f80589662604f90806e5adb"
+        "https://github.com/BetterCallShiv/nano_j2me/commit/021366aa4b5debdcaba67806cfa50705cfed7ac2"
       ]
     },
     "opera": {
