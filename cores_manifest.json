@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T12:48:55Z",
-  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261227-1248/",
+  "generatedAt": "2026-12-28T15:09:50Z",
+  "baseUrl": "https://github.com/BetterCallShiv/AlphaLemuroidCores/releases/download/cores-20261228-1508/",
   "cores": {
     "a5200": {
       "kind": "downloadable",
@@ -1324,47 +1324,47 @@
     },
     "ppsspp": {
       "kind": "downloadable",
-      "updatedAt": "2026-12-20T10:03:47Z",
+      "updatedAt": "2026-12-28T15:09:50Z",
       "abis": {
         "arm64-v8a": {
-          "sha256": "ff6688c60d38780bfb9325d972a5e0e98ee4cce88aa16b13c89b0b875391472a",
-          "soSize": 21007432,
-          "downloadSize": 8436785,
+          "sha256": "3d3ba026bea4f7f4591cbe9243a2e95000acc7d0a2f0b47447df94d2706aaabd",
+          "soSize": 21024424,
+          "downloadSize": 8445243,
           "urlPath": "ppsspp_libretro_android-arm64-v8a.zip",
           "isZip": true
         },
         "armeabi-v7a": {
-          "sha256": "608e23d630a51289e76694fdee20760f71c5c9ffd8e89823547d8fbc477f5236",
-          "soSize": 15598276,
-          "downloadSize": 7868088,
+          "sha256": "07523e0dcaa9ccd13ed9f82865555949465a1855c4ddc9732a27347d131cdfab",
+          "soSize": 15611908,
+          "downloadSize": 7875738,
           "urlPath": "ppsspp_libretro_android-armeabi-v7a.zip",
           "isZip": true
         },
         "x86": {
-          "sha256": "828308e23ad274a4f1f4a5658ed1a616f8bf0565b9a40fb6a0fff29abdf5560e",
-          "soSize": 22703012,
-          "downloadSize": 8998584,
+          "sha256": "f943900536fd2e2695aaa47276d9710b61e636796bd190934030a95a3cd2e2c4",
+          "soSize": 22723204,
+          "downloadSize": 9007589,
           "urlPath": "ppsspp_libretro_android-x86.zip",
           "isZip": true
         },
         "x86_64": {
-          "sha256": "6e685db5e7bb1373e7755733c4fc935383537bf72d1a1d7f668d6cd985784618",
-          "soSize": 22625768,
-          "downloadSize": 8888380,
+          "sha256": "e490580c82be2ac6ef47ec34c212cb647bd498da1bca56c5516a8fd2990b44f2",
+          "soSize": 22645064,
+          "downloadSize": 8898788,
           "urlPath": "ppsspp_libretro_android-x86_64.zip",
           "isZip": true
         }
       },
       "changelogUrl": "https://github.com/hrydgard/ppsspp/commits",
       "changes": [
-        "ee224a7 Merge pull request #23579 from hrydgard/coretiming-overdue-report",
-        "7a4ba04 Merge pull request #23581 from hrydgard/crash-report-adhoc-state",
-        "b575c58 Merge pull request #23580 from hrydgard/unify-shader-cache-version",
-        "b4794cc Reporting: Send the ad hoc state with crash reports",
-        "2c56a93 GPU: Use one version number for the GL, Vulkan and Metal shader caches",
-        "d9a0640 Merge pull request #23578 from hrydgard/play-crash-fixes-10",
-        "e951535 Merge pull request #23577 from hrydgard/misc-fixes",
-        "19e776f CoreTiming: Report the event and how far overdue it is when nesting is capped"
+        "f7a0120 Merge pull request #23660 from hrydgard/xmb-boot-no-spinner",
+        "22b4986 Merge pull request #23649 from hrydgard/fix-ds4-bluetooth-reports",
+        "7adec13 Translate \"Compatibility reports\"",
+        "3a64e23 GameScreen: Rename the \"Game info\" link to \"Compatibility reports\"",
+        "47a99f4 RetroAchievements: Don't hide status messages when \"Notification screen position\" is None",
+        "4524da2 GameScreen: Add a \"Game info\" link to the context menu, and round all its buttons",
+        "fe4ebcd EmuScreen: Don't show the loading spinner when booting from the XMB or after the intro",
+        "9bb2d40 Merge pull request #23652 from hrydgard/misc-fixes"
       ]
     },
     "prosystem": {
